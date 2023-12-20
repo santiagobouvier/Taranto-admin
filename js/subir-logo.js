@@ -50,7 +50,6 @@ saveChangesEl.addEventListener("click", function (event) {
 document.addEventListener("DOMContentLoaded", function () {
     // Display loader when the page starts loading
     document.getElementById("loader").style.display = "block";
-    stopLoader();
 });
 
 function startLoader() {
@@ -67,11 +66,14 @@ function stopLoader() {
 //       Firebase Functions
 // ------------------------------------
 
-/* onInit(logoListInDB, function (snapshot) {
+onInit(logoListInDB, function (snapshot) {
+
     if (snapshot.exists()) {
         imageEl.src = snapshot.val()
     }
-}) */
+    stopLoader();
+
+})
 
 async function setItemToDatabase(logoUrl) {
     await set(logoListInDB, logoUrl);
@@ -82,7 +84,7 @@ async function uploadLogo() {
     const file = uploadFileInputEl.files[0]
 
     // Crea una referencia al lugar donde se guardará el archivo en Firebase Storage
-    const storageRef = await ref_storage(storage, 'logo/' + file.name); // Reemplaza con la ruta donde quieres guardar el archivo y el nombre del archivo
+    const storageRef = await ref_storage(storage, 'logo/' + 'logo'); // Reemplaza con la ruta donde quieres guardar el archivo y el nombre del archivo
 
     startLoader();
 
