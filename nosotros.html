@@ -63,6 +63,7 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="../assets/js/config.js"></script>
+    <link rel="stylesheet" type="text/css" href="/assets/css/loader.css">
   </head>
 
   <body>
@@ -313,18 +314,6 @@
               <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light"></span>Nosotros</h4>
 
               <div class="row">
-                <div class="col-md-12">
-                  <ul class="nav nav-pills flex-column flex-md-row mb-3">
-                    <li class="nav-item">
-                      <a class="nav-link active" href="javascript:void(0);"><i class="bx bx-user me-1"></i> Página Nosotros</a>
-                    </li>
-        
-                  </ul>
-                
-                </div>
-              </div>
-
-              <div class="row">
                 <div class="col-12">
                   <div class="card">
                     
@@ -334,8 +323,8 @@
                         <input
                           type="text"
                           class="form-control"
-                          id="floatingInput"
-                          placeholder="John Doe"
+                          id="title"
+                          placeholder="Título"
                           aria-describedby="floatingInputHelp"
                         />
                         
@@ -348,8 +337,8 @@
                         <input
                           type="text"
                           class="form-control"
-                          id="floatingInput"
-                          placeholder="John Doe"
+                          id="subtitle"
+                          placeholder="Subtítulo"
                           aria-describedby="floatingInputHelp"
                         />
                         
@@ -364,17 +353,26 @@
                       <h5 class="card-header">Texto de la sección</h5>
                       <div class="card-body demo-vertical-spacing demo-only-element">
                         
-                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                        <textarea class="form-control" id="textArea" rows="3"></textarea>
                       </div>
-                    
-
+                      
                       <h5 class="card-header">Imagen de la sección</h5>
+                      <div id="div-image" style="display: block;">
+                        <img
+                        src="../assets/img/empty-folder.png"
+                        alt="user-avatar"
+                        class="d-block rounded"
+                        height="80"
+                        width="200"
+                        style="object-fit: contain;"
+                        id="image"
+                      />
+                      </div>
                       <div class="card-body demo-vertical-spacing demo-only-element">
                     
                         <label for="formFile" class="form-label">Subir Imagen</label>
                         <div class="input-group">
-                          <input type="file" class="form-control" id="inputGroupFile02" />
-                          <label class="input-group-text" for="inputGroupFile02">Upload</label>
+                          <input type="file" class="form-control" id="upload" />
                         </div>
                       </div>
 
@@ -385,8 +383,8 @@
                           <input
                             type="text"
                             class="form-control"
-                            id="floatingInput"
-                            placeholder="John Doe"
+                            id="videoLink"
+                            placeholder="Link video"
                             aria-describedby="floatingInputHelp"
                           />
                           
@@ -400,6 +398,7 @@
                   <a
                   href="#" 
                   class="btn btn-danger btn-buy-now"
+                  id="save-changes"
                   >Guardar Cambios</a>
 
                   </div>
@@ -442,6 +441,7 @@
       <!-- Overlay -->
       <div class="layout-overlay layout-menu-toggle"></div>
     </div>
+    
     <!-- / Layout wrapper -->
 
    
@@ -468,6 +468,7 @@
 
     <!-- Main JS -->
     <script src="../assets/js/main.js"></script>
+    <script src="./js/nosotros.js" type="module"></script>
 
     <!-- Page JS -->
     <script src="../assets/js/pages-account-settings-account.js"></script>
