@@ -14,7 +14,7 @@ const storage = getStorage(app);
 //       Database References
 // ------------------------------------
 
-const homeSliderListInDB = ref_database(database, "homeSlider");
+const homeListInDB = ref_database(database, "home");
 
 // ------------------------------------
 //       UI Elements
@@ -48,10 +48,21 @@ const slider4SaveChangesEl = document.getElementById("slider-4-save-changes");
 //       Global variables
 // ------------------------------------
 
+let logoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
 let slider4ImageUrl = '';
+let introductionSubtitle = '';
+let introductionText = '';
+let brand1ImageUrl = '';
+let brand2ImageUrl = '';
+let brand3ImageUrl = '';
+let brand4ImageUrl = '';
+let brand5ImageUrl = '';
+let brand6ImageUrl = '';
+let seccionText = '';
+let seccionImage = '';
 
 // ------------------------------------
 //       Actions
@@ -138,11 +149,13 @@ function stopLoader() {
 //       Firebase Functions
 // ------------------------------------
 
-onInit(homeSliderListInDB, function (snapshot) {
+onInit(homeListInDB, function (snapshot) {
 
     if (snapshot.exists()) {
 
         let item = snapshot.val();
+
+        logoUrl = item['logoUrl'] ?? '';
 
         slider1ImageUrl = item['slider1ImageUrl'] ?? '';
         slider2ImageUrl = item['slider2ImageUrl'] ?? '';
@@ -152,6 +165,16 @@ onInit(homeSliderListInDB, function (snapshot) {
         slider2TitleEl.value = item['slider2Title'] ?? '';
         slider3TitleEl.value = item['slider3Title'] ?? '';
         slider4TitleEl.value = item['slider4Title'] ?? '';
+        introductionSubtitle = item['introductionSubtitle'] ?? '';
+        introductionText = item['introductionText'] ?? '';
+        brand1ImageUrl = item['brand1ImageUrl'] ?? '';
+        brand2ImageUrl = item['brand2ImageUrl'] ?? '';
+        brand3ImageUrl = item['brand3ImageUrl'] ?? '';
+        brand4ImageUrl = item['brand4ImageUrl'] ?? '';
+        brand5ImageUrl = item['brand5ImageUrl'] ?? '';
+        brand6ImageUrl = item['brand6ImageUrl'] ?? '';
+        seccionText = item['seccionText'] ?? '';
+        seccionImage = item['seccionImage'] ?? '';
 
 
         if (slider1ImageUrl != '') {
@@ -207,7 +230,7 @@ async function setItemToDatabase(index, url) {
             break;
     }
 
-    let homeSlider = {
+    let homeData = {
         "slider1Title": slider1Title,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2Title": slider2Title,
@@ -216,9 +239,20 @@ async function setItemToDatabase(index, url) {
         "slider3ImageUrl": slider3ImageUrl,
         "slider4Title": slider4Title,
         "slider4ImageUrl": slider4ImageUrl,
+        "logoUrl": logoUrl,
+        "introductionSubtitle": introductionSubtitle,
+        "introductionText": introductionText,
+        "brand1ImageUrl": brand1ImageUrl,
+        "brand2ImageUrl": brand2ImageUrl,
+        "brand3ImageUrl": brand3ImageUrl,
+        "brand4ImageUrl": brand4ImageUrl,
+        "brand5ImageUrl": brand5ImageUrl,
+        "brand6ImageUrl": brand6ImageUrl,
+        "seccionText": seccionText,
+        "seccionImage": seccionImage,
     }
 
-    await set(homeSliderListInDB, homeSlider);
+    await set(homeListInDB, homeData);
 
 }
 

@@ -16,7 +16,31 @@ const storage = getStorage(app);
 //       Database References
 // ------------------------------------
 
-const logoListInDB = ref_database(database, "logoUrl");
+const homeListInDB = ref_database(database, "home");
+
+// ------------------------------------
+//       Global variables
+// ------------------------------------
+
+let logoUrl = '';
+let slider1ImageUrl = '';
+let slider2ImageUrl = '';
+let slider3ImageUrl = '';
+let slider4ImageUrl = '';
+let slider1Title = '';
+let slider2Title = '';
+let slider3Title = '';
+let slider4Title = '';
+let introductionSubtitle = '';
+let introductionText = '';
+let brand1ImageUrl = '';
+let brand2ImageUrl = '';
+let brand3ImageUrl = '';
+let brand4ImageUrl = '';
+let brand5ImageUrl = '';
+let brand6ImageUrl = '';
+let seccionText = '';
+let seccionImage = '';
 
 // ------------------------------------
 //       UI Elements
@@ -66,17 +90,66 @@ function stopLoader() {
 //       Firebase Functions
 // ------------------------------------
 
-onInit(logoListInDB, function (snapshot) {
+onInit(homeListInDB, function (snapshot) {
 
     if (snapshot.exists()) {
-        imageEl.src = snapshot.val()
+
+        let item = snapshot.val();
+
+        logoUrl = item['logoUrl'] ?? '';
+        slider1ImageUrl = item['slider1ImageUrl'] ?? '';
+        slider2ImageUrl = item['slider2ImageUrl'] ?? '';
+        slider3ImageUrl = item['slider3ImageUrl'] ?? '';
+        slider4ImageUrl = item['slider4ImageUrl'] ?? '';
+        slider1Title = item['slider1Title'] ?? '';
+        slider2Title = item['slider2Title'] ?? '';
+        slider3Title = item['slider3Title'] ?? '';
+        slider4Title = item['slider4Title'] ?? '';
+        introductionSubtitle = item['introductionSubtitle'] ?? '';
+        introductionText = item['introductionText'] ?? '';
+        brand1ImageUrl = item['brand1ImageUrl'] ?? '';
+        brand2ImageUrl = item['brand2ImageUrl'] ?? '';
+        brand3ImageUrl = item['brand3ImageUrl'] ?? '';
+        brand4ImageUrl = item['brand4ImageUrl'] ?? '';
+        brand5ImageUrl = item['brand5ImageUrl'] ?? '';
+        brand6ImageUrl = item['brand6ImageUrl'] ?? '';
+        seccionText = item['seccionText'] ?? '';
+        seccionImage = item['seccionImage'] ?? '';
+
+        if (logoUrl != '') {
+            imageEl.src = logoUrl;
+        }
+
     }
     stopLoader();
 
 })
 
 async function setItemToDatabase(logoUrl) {
-    await set(logoListInDB, logoUrl);
+
+    let homeData = {
+        "logoUrl": logoUrl,
+        "slider1Title": slider1Title,
+        "slider1ImageUrl": slider1ImageUrl,
+        "slider2Title": slider2Title,
+        "slider2ImageUrl": slider2ImageUrl,
+        "slider3Title": slider3Title,
+        "slider3ImageUrl": slider3ImageUrl,
+        "slider4Title": slider4Title,
+        "slider4ImageUrl": slider4ImageUrl,
+        "introductionSubtitle": introductionSubtitle,
+        "introductionText": introductionText,
+        "brand1ImageUrl": brand1ImageUrl,
+        "brand2ImageUrl": brand2ImageUrl,
+        "brand3ImageUrl": brand3ImageUrl,
+        "brand4ImageUrl": brand4ImageUrl,
+        "brand5ImageUrl": brand5ImageUrl,
+        "brand6ImageUrl": brand6ImageUrl,
+        "seccionText": seccionText,
+        "seccionImage": seccionImage,
+    }
+
+    await set(homeListInDB, homeData);
 }
 
 async function uploadLogo() {
