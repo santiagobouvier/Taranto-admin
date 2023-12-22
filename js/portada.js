@@ -53,6 +53,10 @@ let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
 let slider4ImageUrl = '';
+let slider1Title = '';
+let slider2Title = '';
+let slider3Title = '';
+let slider4Title = '';
 let introductionSubtitle = '';
 let introductionText = '';
 let brand1ImageUrl = '';
@@ -161,10 +165,10 @@ onInit(homeListInDB, function (snapshot) {
         slider2ImageUrl = item['slider2ImageUrl'] ?? '';
         slider3ImageUrl = item['slider3ImageUrl'] ?? '';
         slider4ImageUrl = item['slider4ImageUrl'] ?? '';
-        slider1TitleEl.value = item['slider1Title'] ?? '';
-        slider2TitleEl.value = item['slider2Title'] ?? '';
-        slider3TitleEl.value = item['slider3Title'] ?? '';
-        slider4TitleEl.value = item['slider4Title'] ?? '';
+        slider1Title = item['slider1Title'] ?? '';
+        slider2Title = item['slider2Title'] ?? '';
+        slider3Title = item['slider3Title'] ?? '';
+        slider4Title = item['slider4Title'] ?? '';
         introductionSubtitle = item['introductionSubtitle'] ?? '';
         introductionText = item['introductionText'] ?? '';
         brand1ImageUrl = item['brand1ImageUrl'] ?? '';
@@ -190,16 +194,21 @@ onInit(homeListInDB, function (snapshot) {
         }
 
         if (slider3ImageUrl != '') {
-            slider3ImageEl.src = slider2ImageUrl;
+            slider3ImageEl.src = slider3ImageUrl;
         } else {
             slider3ImageDivEl.style.display = "none";
         }
 
         if (slider4ImageUrl != '') {
-            slider4ImageEl.src = slider2ImageUrl;
+            slider4ImageEl.src = slider4ImageUrl;
         } else {
             slider4ImageDivEl.style.display = "none";
         }
+
+        slider1TitleEl.value = slider1Title;
+        slider2TitleEl.value = slider2Title;
+        slider3TitleEl.value = slider3Title;
+        slider4TitleEl.value = slider4Title;
 
     }
     // stopLoader();
