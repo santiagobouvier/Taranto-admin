@@ -315,9 +315,7 @@
               <div class="row">
                 <div class="col-md-12">
                   <ul class="nav nav-pills flex-column flex-md-row mb-3">
-                    <li class="nav-item">
-                      <a class="nav-link active" href="javascript:void(0);"><i class="bx bx-user me-1"></i> Sección Página Inicio</a>
-                    </li>
+                    
         
                   </ul>
                 
@@ -334,17 +332,28 @@
                       <h5 class="card-header">Texto de la sección</h5>
                       <div class="card-body demo-vertical-spacing demo-only-element">
                         
-                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                        <textarea class="form-control" id="seccionText" rows="3"></textarea>
                       </div>
                     
 
                       <h5 class="card-header">Imagen de la sección</h5>
                       <div class="card-body demo-vertical-spacing demo-only-element">
+                        <div id="seccion-div-image" style="display: block;">
+                          <img
+                          src="../assets/img/empty-folder.png"
+                          alt="user-avatar"
+                          class="d-block rounded"
+                          height="80"
+                          width="200"
+                          style="object-fit: contain;"
+                          id="seccion-image"
+                        />
+                        </div>
                     
                         <label for="formFile" class="form-label">Subir Imagen</label>
+
                         <div class="input-group">
-                          <input type="file" class="form-control" id="inputGroupFile02" />
-                          <label class="input-group-text" for="inputGroupFile02">Upload</label>
+                          <input type="file" class="form-control" id="seccion-upload" />
                         </div>
                       </div>
   
@@ -355,6 +364,7 @@
                   <a
                   href="#" 
                   class="btn btn-danger btn-buy-now"
+                  id="seccion-save-changes"
                   >Guardar Cambios</a>
 
                   </div>
@@ -423,6 +433,7 @@
 
     <!-- Main JS -->
     <script src="../assets/js/main.js"></script>
+    <script src="./js/seccion-inicio.js" type="module"></script>
 
     <!-- Page JS -->
     <script src="../assets/js/pages-account-settings-account.js"></script>

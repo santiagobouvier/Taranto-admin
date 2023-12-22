@@ -355,7 +355,7 @@ async function uploadIntroduction() {
 async function uploadLogo(file, index) {
 
     // Crea una referencia al lugar donde se guardará el archivo en Firebase Storage
-    const storageRef = await ref_storage(storage, 'homebrand/' + index); // Reemplaza con la ruta donde quieres guardar el archivo y el nombre del archivo
+    const storageRef = await ref_storage(storage, 'brand/' + index); // Reemplaza con la ruta donde quieres guardar el archivo y el nombre del archivo
 
     // startLoader();
 
