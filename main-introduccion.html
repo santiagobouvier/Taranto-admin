@@ -63,11 +63,17 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="../assets/js/config.js"></script>
+    <link rel="stylesheet" type="text/css" href="/assets/css/loader.css">
   </head>
 
   <body>
+
+    <div class="loader-container"  id="content-container">
+      <div class="loader"   id="loader"></div>
+    </div>
+
     <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-wrapper layout-content-navbar" id="body-content" style="display: none;">
       <div class="layout-container">
             <!-- Menu -->
 

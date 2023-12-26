@@ -168,8 +168,7 @@ async function createBlogElement(article) {
             if (index === 0) {
                 handleEdit(item['newId']);
             } else if (index === 1) {
-                console.log(item['newId']);
-                //handleDelete(item['newId']);
+                handleDelete(item['newId']);
             }
         });
         dropdownItem.classList.add('dropdown-item');

@@ -130,13 +130,34 @@ slider4SaveChangesEl.addEventListener("click", function (event) {
 });
 
 
+
 // ------------------------------------
 //      Loader
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-
+    //stopLoader();
 });
+
+function startLoader() {
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("content-container").style.display = "";
+    document.getElementById("body-content").style.display = "none";
+}
+
+function stopLoader() {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("content-container").style.display = "none";
+    document.getElementById("body-content").style.display = "block";
+}
+
+function reloadPage() {
+    location.reload();
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
 
 // ------------------------------------
 //       Firebase Functions
@@ -200,7 +221,7 @@ onInit(homeListInDB, function (snapshot) {
         slider4TitleEl.value = slider4Title;
 
     }
-    // stopLoader();
+    stopLoader();
 })
 
 async function setItemToDatabase(index, url) {
@@ -250,8 +271,9 @@ async function setItemToDatabase(index, url) {
         "seccionImage": seccionImage,
     }
 
+    startLoader();
     await set(homeListInDB, homeData);
-
+    stopLoader();
 }
 
 async function uploadLogo(file, index) {
@@ -259,7 +281,7 @@ async function uploadLogo(file, index) {
     // Crea una referencia al lugar donde se guardará el archivo en Firebase Storage
     const storageRef = await ref_storage(storage, 'homeSlider/' + index); // Reemplaza con la ruta donde quieres guardar el archivo y el nombre del archivo
 
-    // startLoader();
+    startLoader();
 
     // Sube el archivo a Firebase Storage
     await uploadBytes(storageRef, file)
@@ -274,10 +296,10 @@ async function uploadLogo(file, index) {
                     alert(strings.errorMsg);
                     console.error('Error al obtener la URL de descarga:', error);
                 });
-            //stopLoader();
+            stopLoader();
         })
         .catch((error) => {
-            // stopLoader();
+            stopLoader();
             alert(strings.errorMsg);
         });
 
