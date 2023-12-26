@@ -26,6 +26,21 @@ class StringConstants {
 
 class Helpers {
 
+    getSideMenu() {
+        const asideMenuPlaceholder = document.getElementById('aside-menu-placeholder');
+
+        // Fetch the aside menu content
+        fetch('../menu.html')
+            .then(response => response.text())
+            .then(data => {
+                // Insert the fetched content into the placeholder div
+                asideMenuPlaceholder.innerHTML = data;
+            })
+            .catch(error => {
+                console.error('Error fetching aside menu:', error);
+            });
+    }
+
     randomId() {
         const min = 100000; // Minimum 6-digit number
         const max = 999999; // Maximum 6-digit number

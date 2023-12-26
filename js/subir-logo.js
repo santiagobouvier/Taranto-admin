@@ -72,6 +72,7 @@ saveChangesEl.addEventListener("click", function (event) {
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
+    helpers.getSideMenu();
     // Display loader when the page starts loading
     document.getElementById("loader").style.display = "block";
 });
@@ -85,6 +86,8 @@ function stopLoader() {
     document.getElementById("loader").style.display = "none";
     document.getElementById("body-content").style.display = "block";
 }
+
+
 
 // ------------------------------------
 //       Firebase Functions

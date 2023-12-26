@@ -75,21 +75,9 @@ seccionSaveChangesEl.addEventListener("click", function (event) {
 //      Loader
 // ------------------------------------
 
-/* document.addEventListener("DOMContentLoaded", function () {
-    // Display loader when the page starts loading
-    document.getElementById("loader").style.display = "block";
-    stopLoader();
+document.addEventListener("DOMContentLoaded", function () {
+    helpers.getSideMenu();
 });
-
-function startLoader() {
-    document.getElementById("loader").style.display = "block";
-    document.getElementById("body-content").style.display = "none";
-}
-
-function stopLoader() {
-    document.getElementById("loader").style.display = "none";
-    document.getElementById("body-content").style.display = "block";
-} */
 
 // ------------------------------------
 //       Firebase Functions

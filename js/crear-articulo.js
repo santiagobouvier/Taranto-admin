@@ -66,6 +66,7 @@ async function handleClick() {
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
+    helpers.getSideMenu();
     stopLoader();
 });
 
