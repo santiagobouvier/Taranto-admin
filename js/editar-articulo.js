@@ -80,8 +80,6 @@ async function handleClick() {
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-    console.log('DOMContentLoaded');
-    helpers.getSideMenu();
 
     let articleId = helpers.getUrlId();
 

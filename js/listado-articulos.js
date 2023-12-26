@@ -40,7 +40,7 @@ const blogList = [];
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-    helpers.getSideMenu();
+
 });
 
 function startLoader() {

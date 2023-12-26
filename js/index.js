@@ -39,33 +39,6 @@ class Helpers {
         return id;
     }
 
-    getSideMenu() {
-        const asideMenuPlaceholder = document.getElementById('aside-menu-placeholder');
-
-        const scriptElement = document.createElement('script');
-
-        // Set the source attribute of the script
-        scriptElement.src = '../assets/vendor/js/menu.js'; // Replace with the path to your script
-
-        /* // Append the script element to the <aside> tag
-        const asideElement = document.getElementById('myAside');
-        asideElement.appendChild(scriptElement); */
-
-
-
-        // Fetch the aside menu content
-        fetch('../menu.html')
-            .then(response => response.text())
-            .then(data => {
-                // Insert the fetched content into the placeholder div
-                asideMenuPlaceholder.innerHTML = data;
-                asideMenuPlaceholder.appendChild(scriptElement);
-            })
-            .catch(error => {
-                console.error('Error fetching aside menu:', error);
-            });
-    }
-
     randomId() {
         const min = 100000; // Minimum 6-digit number
         const max = 999999; // Maximum 6-digit number

@@ -179,7 +179,6 @@ introductionSaveChangesEl.addEventListener("click", function (event) {
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-    helpers.getSideMenu();
 });
 
 // ------------------------------------
