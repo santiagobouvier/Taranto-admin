@@ -62,11 +62,18 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="../assets/js/config.js"></script>
+    <link rel="stylesheet" type="text/css" href="/assets/css/loader.css">
   </head>
 
   <body>
+
+    <div class="loader-container"  id="content-container">
+      <div class="loader"   id="loader"></div>
+    </div>
+
+
     <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-wrapper layout-content-navbar"  id="body-content" style="display: none;">
       <div class="layout-container">
  
      <!-- Menu -->
@@ -316,7 +323,7 @@
               <div class="card">
                 <h5 class="card-header">Listado Artículos</h5>
                 <div class="table-responsive text-nowrap">
-                  <table class="table">
+                  <table class="table" id="blog-table">
                     <thead>
                       <tr>
                         <th>Título Artículo</th>
@@ -325,7 +332,7 @@
                       </tr>
                     </thead>
                     
-                    <tbody class="table-border-bottom-0">
+                    <!-- <tbody class="table-border-bottom-0">
                       <tr>
                         <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>Nombre Artículo</strong></td>
                         <td><img src="../assets/img/avatars/1.png" alt=""></td>
@@ -346,30 +353,9 @@
                         </td>
                       </tr>
                   
-                    </tbody>
+                    </tbody> -->
 
-                    <tbody class="table-border-bottom-0">
-                      <tr>
-                        <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>Nombre Artículos</strong></td>
-                        <td><img src="../assets/img/avatars/1.png" alt=""></td>
-                        <td>
-                          <div class="dropdown">
-                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                              <i class="bx bx-dots-vertical-rounded"></i>
-                            </button>
-                            <div class="dropdown-menu">
-                              <a class="dropdown-item" href="javascript:void(0);"
-                                ><i class="bx bx-edit-alt me-1"></i> Editar</a
-                              >
-                              <a class="dropdown-item" href="javascript:void(0);"
-                                ><i class="bx bx-trash me-1"></i> Borrar</a
-                              >
-                            </div>
-                          </div>
-                        </td>
-                      </tr>
-                  
-                    </tbody>
+                    
                   </table>
                 </div>
               </div>
@@ -400,6 +386,7 @@
         </div>
         <!-- / Layout page -->
       </div>
+    </div>
 
       <!-- Overlay -->
       <div class="layout-overlay layout-menu-toggle"></div>
@@ -430,6 +417,7 @@
 
     <!-- Main JS -->
     <script src="../assets/js/main.js"></script>
+    <script src="./js/listado-articulos.js" type="module"></script>
 
     <!-- Page JS -->
 

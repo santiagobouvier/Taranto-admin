@@ -19,7 +19,70 @@ class FirebaseConstants {
 
 class StringConstants {
     noFileSelected = 'No hay archivos seleccionados';
+    noTextSelected = 'No se pueden dejar campos vacíos';
     errorMsg = 'Ocurrió un error';
+    areYouSureDelete = '¿Estás seguro que quieres eliminarlo?';
 }
 
-export { FirebaseConstants, StringConstants };
+class Helpers {
+
+    randomId() {
+        const min = 100000; // Minimum 6-digit number
+        const max = 999999; // Maximum 6-digit number
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    getTodayDateString() {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        let month = (today.getMonth() + 1).toString().padStart(2, '0');
+        let day = today.getDate().toString().padStart(2, '0');
+
+        let hours = today.getHours().toString().padStart(2, '0');
+        let minutes = today.getMinutes().toString().padStart(2, '0');
+        let seconds = today.getSeconds().toString().padStart(2, '0');
+
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    }
+
+    // const sortedArrayDescending = arrayOfObjects.sort((a, b) => {
+    //     const dateA = new Date(a.date);
+    //     const dateB = new Date(b.date);
+    //     return dateB - dateA;
+    //   });
+
+}
+
+class BlogModel {
+    constructor(id, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl) {
+        this.id = id;
+        this.title = title;
+        this.date = date;
+        this.text = text;
+        this.slider1ImageUrl = slider1ImageUrl;
+        this.slider2ImageUrl = slider2ImageUrl;
+        this.slider3ImageUrl = slider3ImageUrl;
+        this.slider4ImageUrl = slider4ImageUrl;
+
+        this.text = text;
+    }
+
+    castSnapshotToClass(item) {
+
+        let id = item.id;
+        let title = item.title;
+        let date = item.date;
+        let text = item.text;
+        let slider1ImageUrl = item.slider1ImageUrl;
+        let slider2ImageUrl = item.slider2ImageUrl;
+        let slider3ImageUrl = item.slider3ImageUrl;
+        let slider4ImageUrl = item.slider4ImageUrl;
+
+        const instance = new BlogModel(id, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl);
+
+        return instance;
+    }
+}
+
+export { FirebaseConstants, StringConstants, Helpers, BlogModel };
