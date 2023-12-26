@@ -1,10 +1,11 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants } from './index.js';
+import { FirebaseConstants, StringConstants, Helpers } from './index.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
+const helpers = new Helpers();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);

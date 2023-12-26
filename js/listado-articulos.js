@@ -166,7 +166,7 @@ async function createBlogElement(article) {
         dropdownItem.addEventListener('click', () => {
 
             if (index === 0) {
-                handleEdit();
+                handleEdit(article.id);
             } else if (index === 1) {
                 handleDelete(article.id);
             }
@@ -189,9 +189,9 @@ async function createBlogElement(article) {
 
 
 // Event listener function for editing an item
-function handleEdit() {
-    // Replace this with your edit logic
-    console.log('Editing item...');
+function handleEdit(id) {
+    const href = `../editar-articulo.html?id=${id}`
+    window.location.href = href;
 }
 
 

@@ -26,8 +26,32 @@ class StringConstants {
 
 class Helpers {
 
+    getUrlId() {
+        // Get the query string from the URL
+        const queryString = window.location.search;
+
+        // Create a URLSearchParams object to extract query parameters
+        const urlParams = new URLSearchParams(queryString);
+
+        // Get the value of the 'myString' parameter
+        const id = urlParams.get('id');
+
+        return id;
+    }
+
     getSideMenu() {
         const asideMenuPlaceholder = document.getElementById('aside-menu-placeholder');
+
+        const scriptElement = document.createElement('script');
+
+        // Set the source attribute of the script
+        scriptElement.src = '../assets/vendor/js/menu.js'; // Replace with the path to your script
+
+        /* // Append the script element to the <aside> tag
+        const asideElement = document.getElementById('myAside');
+        asideElement.appendChild(scriptElement); */
+
+
 
         // Fetch the aside menu content
         fetch('../menu.html')
@@ -35,6 +59,7 @@ class Helpers {
             .then(data => {
                 // Insert the fetched content into the placeholder div
                 asideMenuPlaceholder.innerHTML = data;
+                asideMenuPlaceholder.appendChild(scriptElement);
             })
             .catch(error => {
                 console.error('Error fetching aside menu:', error);
