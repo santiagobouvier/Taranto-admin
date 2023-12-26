@@ -97,6 +97,7 @@ async function addItemsToHtml() {
 
     blogList.forEach((item) => {
         createBlogElement(item);
+
     });
 
 }
@@ -156,8 +157,8 @@ async function createBlogElement(article) {
     dropdownMenu.classList.add('dropdown-menu');
 
     const dropdownItems = [
-        { text: 'Editar', icon: 'bx bx-edit-alt' },
-        { text: 'Borrar', icon: 'bx bx-trash' }
+        { text: 'Editar', icon: 'bx bx-edit-alt', newId: article.id },
+        { text: 'Borrar', icon: 'bx bx-trash', newId: article.id }
     ];
 
     dropdownItems.forEach((item, index) => {
@@ -166,9 +167,9 @@ async function createBlogElement(article) {
         dropdownItem.addEventListener('click', () => {
 
             if (index === 0) {
-                handleEdit(article.id);
+                handleEdit(item['newId']);
             } else if (index === 1) {
-                handleDelete(article.id);
+                handleDelete(item['newId']);
             }
         });
         dropdownItem.classList.add('dropdown-item');

@@ -87,7 +87,6 @@ document.addEventListener("DOMContentLoaded", function () {
         id = articleId;
     }
 
-    stopLoader();
 });
 
 function startLoader() {
@@ -119,50 +118,55 @@ const articleInDB = ref_database(database, `blog/${id}/`);
 
 onInit(articleInDB, function (snapshot) {
 
-    console.log('DOMContentLoaded');
-
     if (snapshot.exists()) {
 
         let snapshotValue = Object.entries(snapshot.val());
-        const item = blog.castSnapshotToClass(snapshotValue[0][1]);
 
-        slider1ImageUrl = item.slider1ImageUrl ?? '';
-        slider2ImageUrl = item.slider2ImageUrl ?? '';
-        slider3ImageUrl = item.slider3ImageUrl ?? '';
-        slider4ImageUrl = item.slider4ImageUrl ?? '';
-        title = item.title ?? '';
-        text = item.text ?? '';
-        date = item.date ?? '';
+        snapshotValue.forEach((value) => {
+            if (value[0] == id) {
 
-        titleTextEl.value = title;
-        articleTextEl.value = text;
+                const item = blog.castSnapshotToClass(value[1]);
 
-        if (slider1ImageUrl != '') {
-            slider1ImageEl.src = slider1ImageUrl;
-        } else {
-            slider1ImageDivEl.style.display = "none";
-        }
+                slider1ImageUrl = item.slider1ImageUrl ?? '';
+                slider2ImageUrl = item.slider2ImageUrl ?? '';
+                slider3ImageUrl = item.slider3ImageUrl ?? '';
+                slider4ImageUrl = item.slider4ImageUrl ?? '';
+                title = item.title ?? '';
+                text = item.text ?? '';
+                date = item.date ?? '';
 
-        if (slider2ImageUrl != '') {
-            slider2ImageEl.src = slider2ImageUrl;
-        } else {
-            slider2ImageDivEl.style.display = "none";
-        }
+                titleTextEl.value = title;
+                articleTextEl.value = text;
 
-        if (slider3ImageUrl != '') {
-            slider3ImageEl.src = slider3ImageUrl;
-        } else {
-            slider3ImageDivEl.style.display = "none";
-        }
+                if (slider1ImageUrl != '') {
+                    slider1ImageEl.src = slider1ImageUrl;
+                } else {
+                    slider1ImageDivEl.style.display = "none";
+                }
 
-        if (slider4ImageUrl != '') {
-            slider4ImageEl.src = slider4ImageUrl;
-        } else {
-            slider4ImageDivEl.style.display = "none";
-        }
+                if (slider2ImageUrl != '') {
+                    slider2ImageEl.src = slider2ImageUrl;
+                } else {
+                    slider2ImageDivEl.style.display = "none";
+                }
+
+                if (slider3ImageUrl != '') {
+                    slider3ImageEl.src = slider3ImageUrl;
+                } else {
+                    slider3ImageDivEl.style.display = "none";
+                }
+
+                if (slider4ImageUrl != '') {
+                    slider4ImageEl.src = slider4ImageUrl;
+                } else {
+                    slider4ImageDivEl.style.display = "none";
+                }
+
+            }
+        });
 
     }
-    // stopLoader();
+    stopLoader();
 })
 
 async function setItemToDatabase() {
