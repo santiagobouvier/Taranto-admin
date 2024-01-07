@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers } from './index.js';
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+import { FirebaseConstants, StringConstants, Helpers } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -9,13 +10,14 @@ const helpers = new Helpers();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
-
+const auth = getAuth();
 
 // ------------------------------------
 //       Database References
 // ------------------------------------
 
 const usListInDB = ref_database(database, "us");
+let image = '';
 
 // ------------------------------------
 //       UI Elements
@@ -38,11 +40,17 @@ saveChangesEl.addEventListener("click", function (event) {
     event.preventDefault();
 
     if (uploadFileInputEl.files.length == 0) {
-        alert(strings.noFileSelected);
-        return;
+
+        if (image == '') {
+            setItemToDatabase('');
+        } else {
+            setItemToDatabase(image);
+        }
+
+    } else {
+        uploadLogo();
     }
 
-    uploadLogo();
 });
 
 
@@ -51,40 +59,71 @@ saveChangesEl.addEventListener("click", function (event) {
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-
+    stopLoader();
 });
+
+function startLoader() {
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("content-container").style.display = "";
+    document.getElementById("body-content").style.display = "none";
+}
+
+function stopLoader() {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("content-container").style.display = "none";
+    document.getElementById("body-content").style.display = "block";
+}
+
+function reloadPage() {
+    location.reload();
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
 
 // ------------------------------------
 //       Firebase Functions
 // ------------------------------------
 
-onInit(usListInDB, function (snapshot) {
+onAuthStateChanged(auth, (user) => {
+    if (user) {
 
-    if (snapshot.exists()) {
+        onInit(usListInDB, function (snapshot) {
 
-        let array = snapshot.val();
+            if (snapshot.exists()) {
 
-        let title = array['title'] ?? '';
-        let subtitle = array['subtitle'] ?? '';
-        let textArea = array['textArea'] ?? '';
-        let videoLink = array['videoLink'] ?? '';
-        let image = array['imageUrl'] ?? '';
+                let array = snapshot.val();
 
-        if (image != '') {
-            imageEl.src = image;
-        } else {
-            imageDivEl.style.display = "none";
-        }
+                let title = array['title'] ?? '';
+                let subtitle = array['subtitle'] ?? '';
+                let textArea = array['textArea'] ?? '';
+                let videoLink = array['videoLink'] ?? '';
+                image = array['imageUrl'] ?? '';
 
-        titleEl.value = title;
-        subtitleEl.value = subtitle;
-        textAreaEl.value = textArea;
-        videoLinkEl.value = videoLink;
+                if (image != '') {
+                    imageEl.src = image;
+                } else {
+                    imageDivEl.style.display = "none";
+                }
 
+                titleEl.value = title;
+                subtitleEl.value = subtitle;
+                textAreaEl.value = textArea;
+                videoLinkEl.value = videoLink;
+
+            }
+            stopLoader();
+
+        })
+
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
     }
-    // stopLoader();
+});
 
-})
 
 async function setItemToDatabase(url) {
 
@@ -101,7 +140,10 @@ async function setItemToDatabase(url) {
         "imageUrl": url,
     }
 
+    startLoader();
     await set(usListInDB, us);
+    stopLoader();
+    mostrarPopUp();
 
 }
 
@@ -134,3 +176,56 @@ async function uploadLogo() {
 
 }
 
+// ------------------------------------
+//      Pop Up
+// ------------------------------------
+
+const confirmPopUpButton = document.getElementById("confirm-pop-up");
+
+confirmPopUpButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    confirmarAccion();
+});
+
+function mostrarPopUp() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "flex";
+}
+
+function cerrarPopup() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "none";
+}
+
+function confirmarAccion() {
+    cerrarPopup();
+    funcionCallback();
+}
+
+function funcionCallback() {
+    window.location.href = 'home.html';
+}
+
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
+}

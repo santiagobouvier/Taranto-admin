@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './index.js';
+import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -207,9 +207,11 @@ async function setItemToDatabase() {
 
     try {
 
+        startLoader();
         await set(blogListInDB, article);
+        startLoader();
+        mostrarPopUp();
 
-        reloadPage();
     } catch {
         alert(strings.errorMsg);
     }
@@ -281,5 +283,35 @@ async function uploadLogo(file, id, index) {
         console.error('Error:', error);
         return null; // Or handle the error in a way that fits your application
     }
+}
+
+// ------------------------------------
+//      Pop Up
+// ------------------------------------
+
+const confirmPopUpButton = document.getElementById("confirm-pop-up");
+
+confirmPopUpButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    confirmarAccion();
+});
+
+function mostrarPopUp() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "flex";
+}
+
+function cerrarPopup() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "none";
+}
+
+function confirmarAccion() {
+    cerrarPopup();
+    funcionCallback();
+}
+
+function funcionCallback() {
+    window.location.href = 'home.html';
 }
 

@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './index.js';
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -10,6 +11,7 @@ const blog = new BlogModel();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
+const auth = getAuth();
 
 // ------------------------------------
 //       UI Elements
@@ -115,58 +117,69 @@ function reloadPage() {
 
 const articleInDB = ref_database(database, `nextProject/${id}/`);
 
-onInit(articleInDB, function (snapshot) {
+onAuthStateChanged(auth, (user) => {
+    if (user) {
 
-    if (snapshot.exists()) {
+        onInit(articleInDB, function (snapshot) {
 
-        let snapshotValue = Object.entries(snapshot.val());
+            if (snapshot.exists()) {
 
-        snapshotValue.forEach((value) => {
-            if (value[0] == id) {
+                let snapshotValue = Object.entries(snapshot.val());
 
-                const item = blog.castSnapshotToClass(value[1]);
+                snapshotValue.forEach((value) => {
+                    if (value[0] == id) {
 
-                slider1ImageUrl = item.slider1ImageUrl ?? '';
-                slider2ImageUrl = item.slider2ImageUrl ?? '';
-                slider3ImageUrl = item.slider3ImageUrl ?? '';
-                slider4ImageUrl = item.slider4ImageUrl ?? '';
-                title = item.title ?? '';
-                text = item.text ?? '';
-                date = item.date ?? '';
+                        const item = blog.castSnapshotToClass(value[1]);
 
-                titleTextEl.value = title;
-                articleTextEl.value = text;
+                        slider1ImageUrl = item.slider1ImageUrl ?? '';
+                        slider2ImageUrl = item.slider2ImageUrl ?? '';
+                        slider3ImageUrl = item.slider3ImageUrl ?? '';
+                        slider4ImageUrl = item.slider4ImageUrl ?? '';
+                        title = item.title ?? '';
+                        text = item.text ?? '';
+                        date = item.date ?? '';
 
-                if (slider1ImageUrl != '') {
-                    slider1ImageEl.src = slider1ImageUrl;
-                } else {
-                    slider1ImageDivEl.style.display = "none";
-                }
+                        titleTextEl.value = title;
+                        articleTextEl.value = text;
 
-                if (slider2ImageUrl != '') {
-                    slider2ImageEl.src = slider2ImageUrl;
-                } else {
-                    slider2ImageDivEl.style.display = "none";
-                }
+                        if (slider1ImageUrl != '') {
+                            slider1ImageEl.src = slider1ImageUrl;
+                        } else {
+                            slider1ImageDivEl.style.display = "none";
+                        }
 
-                if (slider3ImageUrl != '') {
-                    slider3ImageEl.src = slider3ImageUrl;
-                } else {
-                    slider3ImageDivEl.style.display = "none";
-                }
+                        if (slider2ImageUrl != '') {
+                            slider2ImageEl.src = slider2ImageUrl;
+                        } else {
+                            slider2ImageDivEl.style.display = "none";
+                        }
 
-                if (slider4ImageUrl != '') {
-                    slider4ImageEl.src = slider4ImageUrl;
-                } else {
-                    slider4ImageDivEl.style.display = "none";
-                }
+                        if (slider3ImageUrl != '') {
+                            slider3ImageEl.src = slider3ImageUrl;
+                        } else {
+                            slider3ImageDivEl.style.display = "none";
+                        }
+
+                        if (slider4ImageUrl != '') {
+                            slider4ImageEl.src = slider4ImageUrl;
+                        } else {
+                            slider4ImageDivEl.style.display = "none";
+                        }
+
+                    }
+                });
 
             }
-        });
+            stopLoader();
+        })
 
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
     }
-    stopLoader();
-})
+});
+
+
 
 async function setItemToDatabase() {
 
@@ -207,9 +220,11 @@ async function setItemToDatabase() {
 
     try {
 
+        startLoader();
         await set(blogListInDB, article);
+        startLoader();
+        mostrarPopUp();
 
-        reloadPage();
     } catch {
         alert(strings.errorMsg);
     }
@@ -283,3 +298,55 @@ async function uploadLogo(file, id, index) {
     }
 }
 
+// ------------------------------------
+//      Pop Up
+// ------------------------------------
+
+const confirmPopUpButton = document.getElementById("confirm-pop-up");
+
+confirmPopUpButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    confirmarAccion();
+});
+
+function mostrarPopUp() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "flex";
+}
+
+function cerrarPopup() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "none";
+}
+
+function confirmarAccion() {
+    cerrarPopup();
+    funcionCallback();
+}
+
+function funcionCallback() {
+    window.location.href = 'home.html';
+}
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
+}

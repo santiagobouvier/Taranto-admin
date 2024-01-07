@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers } from './index.js';
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+import { FirebaseConstants, StringConstants, Helpers } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -9,6 +10,7 @@ const helpers = new Helpers();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
+const auth = getAuth();
 
 
 // ------------------------------------
@@ -179,7 +181,7 @@ introductionSaveChangesEl.addEventListener("click", function (event) {
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-    stopLoader();
+
 });
 
 function startLoader() {
@@ -206,74 +208,84 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
-onInit(homeListInDB, function (snapshot) {
 
-    if (snapshot.exists()) {
+onAuthStateChanged(auth, (user) => {
+    if (user) {
 
-        let item = snapshot.val();
+        onInit(homeListInDB, function (snapshot) {
 
-        logoUrl = item['logoUrl'] ?? '';
-        slider1ImageUrl = item['slider1ImageUrl'] ?? '';
-        slider2ImageUrl = item['slider2ImageUrl'] ?? '';
-        slider3ImageUrl = item['slider3ImageUrl'] ?? '';
-        slider4ImageUrl = item['slider4ImageUrl'] ?? '';
-        slider1Title = item['slider1Title'] ?? '';
-        slider2Title = item['slider2Title'] ?? '';
-        slider3Title = item['slider3Title'] ?? '';
-        slider4Title = item['slider4Title'] ?? '';
-        introductionSubtitle = item['introductionSubtitle'] ?? '';
-        introductionText = item['introductionText'] ?? '';
-        brand1ImageUrl = item['brand1ImageUrl'] ?? '';
-        brand2ImageUrl = item['brand2ImageUrl'] ?? '';
-        brand3ImageUrl = item['brand3ImageUrl'] ?? '';
-        brand4ImageUrl = item['brand4ImageUrl'] ?? '';
-        brand5ImageUrl = item['brand5Im`ageUrl'] ?? '';
-        brand6ImageUrl = item['brand6ImageUrl'] ?? '';
-        seccionText = item['seccionText'] ?? '';
-        seccionImage = item['seccionImage'] ?? '';
+            if (snapshot.exists()) {
 
-        if (brand1ImageUrl != '') {
-            brand1ImageEl.src = brand1ImageUrl;
-        } else {
-            brand1ImageDivEl.style.display = "none";
-        }
+                let item = snapshot.val();
 
-        if (brand2ImageUrl != '') {
-            brand2ImageEl.src = brand2ImageUrl;
-        } else {
-            brand2ImageDivEl.style.display = "none";
-        }
+                logoUrl = item['logoUrl'] ?? '';
+                slider1ImageUrl = item['slider1ImageUrl'] ?? '';
+                slider2ImageUrl = item['slider2ImageUrl'] ?? '';
+                slider3ImageUrl = item['slider3ImageUrl'] ?? '';
+                slider4ImageUrl = item['slider4ImageUrl'] ?? '';
+                slider1Title = item['slider1Title'] ?? '';
+                slider2Title = item['slider2Title'] ?? '';
+                slider3Title = item['slider3Title'] ?? '';
+                slider4Title = item['slider4Title'] ?? '';
+                introductionSubtitle = item['introductionSubtitle'] ?? '';
+                introductionText = item['introductionText'] ?? '';
+                brand1ImageUrl = item['brand1ImageUrl'] ?? '';
+                brand2ImageUrl = item['brand2ImageUrl'] ?? '';
+                brand3ImageUrl = item['brand3ImageUrl'] ?? '';
+                brand4ImageUrl = item['brand4ImageUrl'] ?? '';
+                brand5ImageUrl = item['brand5Im`ageUrl'] ?? '';
+                brand6ImageUrl = item['brand6ImageUrl'] ?? '';
+                seccionText = item['seccionText'] ?? '';
+                seccionImage = item['seccionImage'] ?? '';
 
-        if (brand3ImageUrl != '') {
-            brand3ImageEl.src = brand3ImageUrl;
-        } else {
-            brand3ImageDivEl.style.display = "none";
-        }
+                if (brand1ImageUrl != '') {
+                    brand1ImageEl.src = brand1ImageUrl;
+                } else {
+                    brand1ImageDivEl.style.display = "none";
+                }
 
-        if (brand4ImageUrl != '') {
-            brand4ImageEl.src = brand4ImageUrl;
-        } else {
-            brand4ImageDivEl.style.display = "none";
-        }
+                if (brand2ImageUrl != '') {
+                    brand2ImageEl.src = brand2ImageUrl;
+                } else {
+                    brand2ImageDivEl.style.display = "none";
+                }
 
-        if (brand5ImageUrl != '') {
-            brand5ImageEl.src = brand5ImageUrl;
-        } else {
-            brand5ImageDivEl.style.display = "none";
-        }
+                if (brand3ImageUrl != '') {
+                    brand3ImageEl.src = brand3ImageUrl;
+                } else {
+                    brand3ImageDivEl.style.display = "none";
+                }
 
-        if (brand6ImageUrl != '') {
-            brand6ImageEl.src = brand6ImageUrl;
-        } else {
-            brand6ImageDivEl.style.display = "none";
-        }
+                if (brand4ImageUrl != '') {
+                    brand4ImageEl.src = brand4ImageUrl;
+                } else {
+                    brand4ImageDivEl.style.display = "none";
+                }
 
-        introductionSubtitleEl.value = introductionSubtitle;
-        introductionTextEl.value = introductionText;
+                if (brand5ImageUrl != '') {
+                    brand5ImageEl.src = brand5ImageUrl;
+                } else {
+                    brand5ImageDivEl.style.display = "none";
+                }
 
+                if (brand6ImageUrl != '') {
+                    brand6ImageEl.src = brand6ImageUrl;
+                } else {
+                    brand6ImageDivEl.style.display = "none";
+                }
+
+                introductionSubtitleEl.value = introductionSubtitle;
+                introductionTextEl.value = introductionText;
+
+            }
+            stopLoader();
+        })
+
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
     }
-    stopLoader();
-})
+});
 
 async function setItemToDatabase(index, url) {
 
@@ -328,6 +340,7 @@ async function setItemToDatabase(index, url) {
     startLoader();
     await set(homeListInDB, homeData);
     stopLoader();
+    mostrarPopUp();
 
 }
 
@@ -362,6 +375,7 @@ async function uploadIntroduction() {
     startLoader();
     await set(homeListInDB, homeData);
     stopLoader();
+    mostrarPopUp();
 }
 
 async function uploadLogo(file, index) {
@@ -393,3 +407,55 @@ async function uploadLogo(file, index) {
 
 }
 
+// ------------------------------------
+//      Pop Up
+// ------------------------------------
+
+const confirmPopUpButton = document.getElementById("confirm-pop-up");
+
+confirmPopUpButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    confirmarAccion();
+});
+
+function mostrarPopUp() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "flex";
+}
+
+function cerrarPopup() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "none";
+}
+
+function confirmarAccion() {
+    cerrarPopup();
+    //funcionCallback();
+}
+
+function funcionCallback() {
+    window.location.href = 'home.html';
+}
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
+}

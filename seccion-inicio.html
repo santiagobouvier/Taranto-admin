@@ -63,17 +63,25 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="../assets/js/config.js"></script>
+    <link rel="stylesheet" type="text/css" href="/assets/css/loader.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/pop-up.css">
   </head>
 
   <body>
+
+    <div class="loader-container"  id="content-container" >
+      <div class="loader"   id="loader"></div>
+    </div>
+
+
     <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-wrapper layout-content-navbar"  id="body-content" style="display: none;">
       <div class="layout-container">
             <!-- Menu -->
 
             <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
               <div class="app-brand demo">
-                  <a href="index.html" class="app-brand-link">
+                  <a href="home.html" class="app-brand-link">
                       <img width="150" src="./assets/img/logo-taranto-nuevo.png" alt="">
                   </a>
           
@@ -87,7 +95,7 @@
               <ul class="menu-inner py-1">
                   <!-- Dashboard -->
                   <li class="menu-item active">
-                      <a href="index.html" class="menu-link">
+                      <a href="home.html" class="menu-link">
                           <i class="menu-icon tf-icons bx bx-home-circle"></i>
                           <div data-i18n="Analytics">INICIO</div>
                       </a>
@@ -239,19 +247,9 @@
           
                   <!-- Misc -->
                   <li class="menu-header small text-uppercase"><span class="menu-header-text">OTRAS OPCIONES</span></li>
+                  
                   <li class="menu-item">
-                      <a href="soporte.html" class="menu-link">
-                          <i class="menu-icon tf-icons bx bx-support"></i>
-                          <div data-i18n="Support">SOPORTE</div>
-                      </a>
-                  </li>
-                  <li class="menu-item">
-                      <a href="#" class="menu-link">
-                          <i class="menu-icon tf-icons bx bx-file"></i>
-                          <div data-i18n="Documentation">AYUDA</div>
-                      </a>
-                  <li class="menu-item">
-                      <a href="auth-login-basic.html" class="menu-link">
+                      <a href="" id="logout-button" class="menu-link">
                           <i class="menu-icon tf-icons bx bx-power-off me-2"></i>
                           <div data-i18n="Documentation">SALIR</div>
                       </a>
@@ -408,6 +406,17 @@
         class="btn btn-danger btn-buy-now"
         >Ir al Sitio Web</a>
     </div>
+
+              <!-- POP UP CONFIRMACION -->
+              <div id="popup" class="popup">
+                <div class="popup-content">
+                  <img src="../assets/img/icons/unicons/ok.png">
+        <br><br>
+                  <p>Los cambios fueron guardados correctamente</p>
+                  <button id="confirm-pop-up">Ok</button>
+                </div>
+              </div>
+            <!-- FIN POP UP -->
 
 
     <!-- Core JS -->

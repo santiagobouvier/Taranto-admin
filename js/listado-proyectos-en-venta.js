@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit, remove } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './index.js';
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -10,6 +11,7 @@ const blog = new BlogModel();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
+const auth = getAuth();
 
 // ------------------------------------
 //       Database References
@@ -70,10 +72,21 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
-onInit(projectListInDB, function (snapshot) {
-    startLoader();
-    handleData(snapshot);
+
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+
+        onInit(projectListInDB, function (snapshot) {
+            startLoader();
+            handleData(snapshot);
+        });
+
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
+    }
 });
+
 
 
 async function handleData(snapshot) {
@@ -225,4 +238,27 @@ function waitTwoSeconds() {
 
 async function doSomething() {
     await waitTwoSeconds();
+}
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
 }

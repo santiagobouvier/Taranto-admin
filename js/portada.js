@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers } from './index.js';
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+import { FirebaseConstants, StringConstants, Helpers } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -9,6 +10,7 @@ const helpers = new Helpers();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
+const auth = getAuth();
 
 
 // ------------------------------------
@@ -163,66 +165,75 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
-onInit(homeListInDB, function (snapshot) {
+onAuthStateChanged(auth, (user) => {
+    if (user) {
 
-    if (snapshot.exists()) {
+        onInit(homeListInDB, function (snapshot) {
 
-        let item = snapshot.val();
+            if (snapshot.exists()) {
 
-        logoUrl = item['logoUrl'] ?? '';
+                let item = snapshot.val();
 
-        slider1ImageUrl = item['slider1ImageUrl'] ?? '';
-        slider2ImageUrl = item['slider2ImageUrl'] ?? '';
-        slider3ImageUrl = item['slider3ImageUrl'] ?? '';
-        slider4ImageUrl = item['slider4ImageUrl'] ?? '';
-        slider1Title = item['slider1Title'] ?? '';
-        slider2Title = item['slider2Title'] ?? '';
-        slider3Title = item['slider3Title'] ?? '';
-        slider4Title = item['slider4Title'] ?? '';
-        introductionSubtitle = item['introductionSubtitle'] ?? '';
-        introductionText = item['introductionText'] ?? '';
-        brand1ImageUrl = item['brand1ImageUrl'] ?? '';
-        brand2ImageUrl = item['brand2ImageUrl'] ?? '';
-        brand3ImageUrl = item['brand3ImageUrl'] ?? '';
-        brand4ImageUrl = item['brand4ImageUrl'] ?? '';
-        brand5ImageUrl = item['brand5ImageUrl'] ?? '';
-        brand6ImageUrl = item['brand6ImageUrl'] ?? '';
-        seccionText = item['seccionText'] ?? '';
-        seccionImage = item['seccionImage'] ?? '';
+                logoUrl = item['logoUrl'] ?? '';
+
+                slider1ImageUrl = item['slider1ImageUrl'] ?? '';
+                slider2ImageUrl = item['slider2ImageUrl'] ?? '';
+                slider3ImageUrl = item['slider3ImageUrl'] ?? '';
+                slider4ImageUrl = item['slider4ImageUrl'] ?? '';
+                slider1Title = item['slider1Title'] ?? '';
+                slider2Title = item['slider2Title'] ?? '';
+                slider3Title = item['slider3Title'] ?? '';
+                slider4Title = item['slider4Title'] ?? '';
+                introductionSubtitle = item['introductionSubtitle'] ?? '';
+                introductionText = item['introductionText'] ?? '';
+                brand1ImageUrl = item['brand1ImageUrl'] ?? '';
+                brand2ImageUrl = item['brand2ImageUrl'] ?? '';
+                brand3ImageUrl = item['brand3ImageUrl'] ?? '';
+                brand4ImageUrl = item['brand4ImageUrl'] ?? '';
+                brand5ImageUrl = item['brand5ImageUrl'] ?? '';
+                brand6ImageUrl = item['brand6ImageUrl'] ?? '';
+                seccionText = item['seccionText'] ?? '';
+                seccionImage = item['seccionImage'] ?? '';
 
 
-        if (slider1ImageUrl != '') {
-            slider1ImageEl.src = slider1ImageUrl;
-        } else {
-            slider1ImageDivEl.style.display = "none";
-        }
+                if (slider1ImageUrl != '') {
+                    slider1ImageEl.src = slider1ImageUrl;
+                } else {
+                    slider1ImageDivEl.style.display = "none";
+                }
 
-        if (slider2ImageUrl != '') {
-            slider2ImageEl.src = slider2ImageUrl;
-        } else {
-            slider2ImageDivEl.style.display = "none";
-        }
+                if (slider2ImageUrl != '') {
+                    slider2ImageEl.src = slider2ImageUrl;
+                } else {
+                    slider2ImageDivEl.style.display = "none";
+                }
 
-        if (slider3ImageUrl != '') {
-            slider3ImageEl.src = slider3ImageUrl;
-        } else {
-            slider3ImageDivEl.style.display = "none";
-        }
+                if (slider3ImageUrl != '') {
+                    slider3ImageEl.src = slider3ImageUrl;
+                } else {
+                    slider3ImageDivEl.style.display = "none";
+                }
 
-        if (slider4ImageUrl != '') {
-            slider4ImageEl.src = slider4ImageUrl;
-        } else {
-            slider4ImageDivEl.style.display = "none";
-        }
+                if (slider4ImageUrl != '') {
+                    slider4ImageEl.src = slider4ImageUrl;
+                } else {
+                    slider4ImageDivEl.style.display = "none";
+                }
 
-        slider1TitleEl.value = slider1Title;
-        slider2TitleEl.value = slider2Title;
-        slider3TitleEl.value = slider3Title;
-        slider4TitleEl.value = slider4Title;
+                slider1TitleEl.value = slider1Title;
+                slider2TitleEl.value = slider2Title;
+                slider3TitleEl.value = slider3Title;
+                slider4TitleEl.value = slider4Title;
 
+            }
+            stopLoader();
+        })
+
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
     }
-    stopLoader();
-})
+});
 
 async function setItemToDatabase(index, url) {
 
@@ -274,6 +285,7 @@ async function setItemToDatabase(index, url) {
     startLoader();
     await set(homeListInDB, homeData);
     stopLoader();
+    mostrarPopUp();
 }
 
 async function uploadLogo(file, index) {
@@ -305,3 +317,55 @@ async function uploadLogo(file, index) {
 
 }
 
+// ------------------------------------
+//      Pop Up
+// ------------------------------------
+
+const confirmPopUpButton = document.getElementById("confirm-pop-up");
+
+confirmPopUpButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    confirmarAccion();
+});
+
+function mostrarPopUp() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "flex";
+}
+
+function cerrarPopup() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "none";
+}
+
+function confirmarAccion() {
+    cerrarPopup();
+    //funcionCallback();
+}
+
+function funcionCallback() {
+    window.location.href = 'home.html';
+}
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
+}

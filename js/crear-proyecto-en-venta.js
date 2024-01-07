@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
-import { FirebaseConstants, StringConstants, Helpers } from './index.js';
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+import { FirebaseConstants, StringConstants, Helpers } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
@@ -9,6 +10,7 @@ const helpers = new Helpers();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
+const auth = getAuth();
 
 // ------------------------------------
 //       UI Elements
@@ -94,6 +96,14 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
+    }
+});
+
 async function setItemToDatabase() {
 
 
@@ -134,9 +144,10 @@ async function setItemToDatabase() {
 
     try {
 
+        startLoader();
         await set(blogListInDB, project);
-
-        reloadPage();
+        startLoader();
+        mostrarPopUp()
     } catch {
         alert(strings.errorMsg);
     }
@@ -208,3 +219,57 @@ async function uploadLogo(file, id, index) {
     }
 }
 
+// ------------------------------------
+//      Pop Up
+// ------------------------------------
+
+const confirmPopUpButton = document.getElementById("confirm-pop-up");
+
+confirmPopUpButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    confirmarAccion();
+});
+
+function mostrarPopUp() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "flex";
+}
+
+function cerrarPopup() {
+    var popup = document.getElementById("popup");
+    popup.style.display = "none";
+}
+
+function confirmarAccion() {
+    cerrarPopup();
+    funcionCallback();
+}
+
+function funcionCallback() {
+    reloadPage();
+}
+
+
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
+}
