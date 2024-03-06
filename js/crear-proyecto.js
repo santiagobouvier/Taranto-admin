@@ -37,6 +37,7 @@ let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
 let slider4ImageUrl = '';
+let type = 'project';
 
 // ------------------------------------
 //       Actions
@@ -63,6 +64,17 @@ async function handleClick() {
     stopLoader();
     mostrarPopUp();
 }
+
+const selectElement = document.getElementById('opciones');
+selectElement.addEventListener('change', function () {
+    const selectedOption = selectElement.value;
+    if (selectedOption === 'opcion1') {
+        type = 'project';
+    } else if (selectedOption === 'opcion2') {
+        type = 'next-project';
+
+    }
+});
 
 // ------------------------------------
 //      Loader
@@ -135,13 +147,14 @@ async function setItemToDatabase() {
         "title": title,
         "date": date,
         "text": text,
+        "type": type,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,
         "slider4ImageUrl": slider4ImageUrl,
     };
 
-    const blogListInDB = ref_database(database, 'nextProject/' + id);
+    const blogListInDB = ref_database(database, 'projects/' + id);
 
     try {
 
@@ -207,7 +220,7 @@ async function slider4UploadFile(id) {
 
 async function uploadLogo(file, id, index) {
     try {
-        const storageRef = ref_storage(storage, `nextProject/${id}/` + index);
+        const storageRef = ref_storage(storage, `projects/${id}/` + index);
 
         const snapshot = await uploadBytes(storageRef, file);
         const url = await getDownloadURL(storageRef);
