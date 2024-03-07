@@ -17,7 +17,7 @@ const auth = getAuth();
 //       Database References
 // ------------------------------------
 
-const projectListInDB = ref_database(database, "nextProject");
+const projectListInDB = ref_database(database, "projects");
 
 // ------------------------------------
 //       UI Elements
@@ -31,6 +31,7 @@ const table = document.getElementById('project-table');
 
 
 const projectList = [];
+let type = 'project';
 
 // ------------------------------------
 //       Actions
@@ -42,6 +43,12 @@ const projectList = [];
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    let proyectsType = helpers.getUrlType();
+
+    if (proyectsType != null) {
+        type = proyectsType;
+    }
 
 });
 
@@ -87,8 +94,6 @@ onAuthStateChanged(auth, (user) => {
 });
 
 
-
-
 async function handleData(snapshot) {
 
     if (snapshot.exists()) {
@@ -96,10 +101,13 @@ async function handleData(snapshot) {
 
         blogArray.forEach((item) => {
             const blogModel = blog.castSnapshotToClass(item[1]);
-            projectList.push(blogModel);
+
+            if (type == blogModel.type) {
+                projectList.push(blogModel);
+            }
+
         })
     };
-
 
     await addItemsToHtml();
 

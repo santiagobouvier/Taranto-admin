@@ -39,6 +39,19 @@ class Helpers {
         return id;
     }
 
+    getUrlType() {
+        // Get the query string from the URL
+        const queryString = window.location.search;
+
+        // Create a URLSearchParams object to extract query parameters
+        const urlParams = new URLSearchParams(queryString);
+
+        // Get the value of the 'myString' parameter
+        const type = urlParams.get('type');
+
+        return type;
+    }
+
     randomId() {
         const min = 100000; // Minimum 6-digit number
         const max = 999999; // Maximum 6-digit number
@@ -68,8 +81,9 @@ class Helpers {
 }
 
 class BlogModel {
-    constructor(id, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl) {
+    constructor(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl) {
         this.id = id;
+        this.type = type;
         this.title = title;
         this.date = date;
         this.text = text;
@@ -77,13 +91,13 @@ class BlogModel {
         this.slider2ImageUrl = slider2ImageUrl;
         this.slider3ImageUrl = slider3ImageUrl;
         this.slider4ImageUrl = slider4ImageUrl;
-
         this.text = text;
     }
 
     castSnapshotToClass(item) {
 
         let id = item.id;
+        let type = item.type;
         let title = item.title;
         let date = item.date;
         let text = item.text;
@@ -92,7 +106,7 @@ class BlogModel {
         let slider3ImageUrl = item.slider3ImageUrl;
         let slider4ImageUrl = item.slider4ImageUrl;
 
-        const instance = new BlogModel(id, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl);
+        const instance = new BlogModel(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl);
 
         return instance;
     }
