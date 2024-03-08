@@ -125,7 +125,7 @@ async function addItemsToHtml() {
 async function createBlogElement(article) {
 
     let image = article.slider1ImageUrl;
-    let title = article.title;
+    let title = `${article.title} ( ${article.id} )`;
 
     const tbody = document.createElement('tbody');
     tbody.classList.add('table-border-bottom-0'); // Add class 'table-border-bottom-0' to tbody
@@ -211,7 +211,7 @@ async function createBlogElement(article) {
 
 // Event listener function for editing an item
 function handleEdit(id) {
-    const href = `../editar-proximo-proyecto.html?id=${id}`
+    const href = `../editar-proyecto.html?id=${id}`
     window.location.href = href;
 }
 
@@ -225,7 +225,7 @@ async function handleDelete(id) {
 }
 
 async function deleteItem(id) {
-    let locationID = `nextProject/${id}`
+    let locationID = `projects/${id}`
     let exactLocation = ref_database(database, locationID)
 
     startLoader();

@@ -81,7 +81,7 @@ class Helpers {
 }
 
 class BlogModel {
-    constructor(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl) {
+    constructor(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl, videoUrl) {
         this.id = id;
         this.type = type;
         this.title = title;
@@ -92,6 +92,7 @@ class BlogModel {
         this.slider3ImageUrl = slider3ImageUrl;
         this.slider4ImageUrl = slider4ImageUrl;
         this.text = text;
+        this.videoUrl = videoUrl;
     }
 
     castSnapshotToClass(item) {
@@ -105,8 +106,9 @@ class BlogModel {
         let slider2ImageUrl = item.slider2ImageUrl;
         let slider3ImageUrl = item.slider3ImageUrl;
         let slider4ImageUrl = item.slider4ImageUrl;
+        let videoUrl = item.videoUrl;
 
-        const instance = new BlogModel(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl);
+        const instance = new BlogModel(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl, videoUrl);
 
         return instance;
     }

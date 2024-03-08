@@ -324,6 +324,14 @@
                         <label for="formFile" class="form-label">Texto</label>
                         <textarea class="form-control" id="articleText" rows="8"></textarea>
                       </div>
+
+                      <div class="card-body demo-vertical-spacing demo-only-element">
+                        <label for="formFile" class="form-label">Tipo de proyecto</label>
+                        <select id="opciones">
+                          <option value="opcion1">Proyecto en venta</option>
+                          <option value="opcion2">Próximo proyecto</option>
+                        </select>
+                      </div>
                     </div>
                   </div>
                 <br>
@@ -454,6 +462,26 @@
     
               
                       </div>
+                      <br><br>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="card">
+                        <h5 class="card-header">VIDEO</h5>
+                        <div class="card-body demo-vertical-spacing demo-only-element">
+                      
+                          <label for="formFile" class="form-label">Video Url</label>
+                          <input
+                          type="text"
+                          class="form-control"
+                          id="videoUrl"
+                          placeholder=""
+                        />
+                        </div>
+
+                       
+                      </div>
+                      <br><br>
                     </div>
 
                   </div>
@@ -510,6 +538,12 @@
       <div class="layout-overlay layout-menu-toggle"></div>
     </div>
 
+
+
+
+
+
+
     <!-- / Layout wrapper -->
 
    
@@ -521,16 +555,18 @@
         >Ir al Sitio Web</a>
     </div>
 
-          <!-- POP UP CONFIRMACION -->
-          <div id="popup" class="popup">
-            <div class="popup-content">
-              <img src="../assets/img/icons/unicons/ok.png">
+
+      <!-- POP UP CONFIRMACION -->
+      <div id="popup" class="popup">
+        <div class="popup-content">
+          <img src="../assets/img/icons/unicons/ok.png">
         <br><br>
-              <p>Los cambios fueron guardados correctamente</p>
-              <button id="confirm-pop-up">Ok</button>
-            </div>
-          </div>
-        <!-- FIN POP UP -->
+          <p>Los cambios fueron guardados correctamente</p>
+          <button id="confirm-pop-up">Ok</button>
+        </div>
+      </div>
+    <!-- FIN POP UP -->
+
 
     <!-- Core JS -->
     <!-- build:js assets/vendor/js/core.js -->
@@ -546,7 +582,7 @@
 
     <!-- Main JS -->
     <script src="../assets/js/main.js"></script>
-    <script src="./js/editar-proximo-proyecto.js" type="module"></script>
+    <script src="./js/editar-proyecto.js" type="module"></script>
 
     <!-- Page JS -->
     <script src="../assets/js/pages-account-settings-account.js"></script>

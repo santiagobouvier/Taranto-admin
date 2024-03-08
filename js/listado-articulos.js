@@ -103,7 +103,17 @@ async function handleData(snapshot) {
     stopLoader();
 }
 
+function compareDates(a, b) {
+    const dateA = new Date(a.date);
+    const dateB = new Date(b.date);
+
+    return dateB - dateA;
+}
+
 async function addItemsToHtml() {
+
+
+    blogList.sort(compareDates);
 
     blogList.forEach((item) => {
         createBlogElement(item);
@@ -116,6 +126,9 @@ async function createBlogElement(article) {
 
     let image = article.slider1ImageUrl;
     let title = article.title;
+
+    const dateParts = article.date.split(" ")[0].split("-");
+    const formattedDate = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
 
     const tbody = document.createElement('tbody');
     tbody.classList.add('table-border-bottom-0'); // Add class 'table-border-bottom-0' to tbody
@@ -133,6 +146,14 @@ async function createBlogElement(article) {
     td1.appendChild(icon);
     td1.appendChild(strong);
     tr.appendChild(td1);
+
+    // Create the third cell (td) containing icon and text
+    const td5 = document.createElement('td');
+
+    const strong5 = document.createElement('strong');
+    strong5.textContent = formattedDate;
+    td5.appendChild(strong5);
+    tr.appendChild(td5);
 
     // Create the second cell (td) containing an image
     const td2 = document.createElement('td');
