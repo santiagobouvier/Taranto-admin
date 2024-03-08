@@ -31,6 +31,12 @@ const uploadFileInputEl = document.getElementById("upload");
 const videoLinkEl = document.getElementById("videoLink");
 const imageDivEl = document.getElementById("div-image");
 const imageEl = document.getElementById("image");
+const titleOption1El = document.getElementById("titleOption1");
+const textOption1El = document.getElementById("textOption1");
+const titleOption2El = document.getElementById("titleOption2");
+const textOption2El = document.getElementById("textOption2");
+const titleOption3El = document.getElementById("titleOption3");
+const textOption3El = document.getElementById("textOption3");
 
 // ------------------------------------
 //       Actions
@@ -100,6 +106,12 @@ onAuthStateChanged(auth, (user) => {
                 let subtitle = array['subtitle'] ?? '';
                 let textArea = array['textArea'] ?? '';
                 let videoLink = array['videoLink'] ?? '';
+                let titleOption1 = array['titleOption1'] ?? '';
+                let textOption1 = array['textOption1'] ?? '';
+                let titleOption2 = array['titleOption2'] ?? '';
+                let textOption2 = array['textOption2'] ?? '';
+                let titleOption3 = array['titleOption3'] ?? '';
+                let textOption3 = array['textOption3'] ?? '';
                 image = array['imageUrl'] ?? '';
 
                 if (image != '') {
@@ -112,6 +124,12 @@ onAuthStateChanged(auth, (user) => {
                 subtitleEl.value = subtitle;
                 textAreaEl.value = textArea;
                 videoLinkEl.value = videoLink;
+                titleOption1El.value = titleOption1;
+                textOption1El.value = textOption1;
+                titleOption2El.value = titleOption2;
+                textOption2El.value = textOption2;
+                titleOption3El.value = titleOption3;
+                textOption3El.value = textOption3;
 
             }
             stopLoader();
@@ -131,6 +149,12 @@ async function setItemToDatabase(url) {
     let subtitle = subtitleEl.value;
     let textArea = textAreaEl.value;
     let videoLink = videoLinkEl.value;
+    let titleOption1 = titleOption1El.value;
+    let textOption1 = textOption1El.value;
+    let titleOption2 = titleOption2El.value;
+    let textOption2 = textOption2El.value;
+    let titleOption3 = titleOption3El.value;
+    let textOption3 = textOption3El.value;
 
     let us = {
         "title": title,
@@ -138,6 +162,12 @@ async function setItemToDatabase(url) {
         "textArea": textArea,
         "videoLink": videoLink,
         "imageUrl": url,
+        "titleOption1": titleOption1,
+        "textOption1": textOption1,
+        "titleOption2": titleOption2,
+        "textOption2": textOption2,
+        "titleOption3": titleOption3,
+        "textOption3": textOption3,
     }
 
     startLoader();
