@@ -31,3 +31,47 @@
         transform: rotate(360deg);
     }
 }
+
+/* Estilos generales para el select */
+#opciones {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    padding: 8px 30px 8px 8px;
+    /* Aumenta el padding para dejar espacio para la flecha */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    position: relative;
+    /* Necesario para posicionar la flecha */
+    margin-left: 20px;
+    /* Añadir margen izquierdo */
+}
+
+/* Estilos para cuando se pasa el mouse sobre el select */
+#opciones:hover {
+    background-color: #e6e6e6;
+}
+
+/* Estilos para cuando el select está enfocado */
+#opciones:focus {
+    outline: none;
+    border-color: #66afe9;
+    box-shadow: 0 0 5px #66afe9;
+}
+
+/* Pseudo-elemento para la flecha */
+#opciones::after {
+    content: '';
+    /* No agregamos ningún contenido, pero necesitamos el pseudo-elemento */
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 3px;
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%) rotate(45deg);
+}

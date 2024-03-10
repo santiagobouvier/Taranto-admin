@@ -1,6 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
 import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
@@ -10,6 +11,7 @@ const blog = new BlogModel();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
+const auth = getAuth();
 
 // ------------------------------------
 //       UI Elements
@@ -17,6 +19,8 @@ const storage = getStorage(app);
 
 const titleTextEl = document.getElementById("titleText");
 const articleTextEl = document.getElementById("articleText");
+const videoUrlEl = document.getElementById("videoUrl");
+const selectElement = document.getElementById('opciones');
 const articleSaveChangesEl = document.getElementById("article-save-changes");
 
 const slider1UploadFileEl = document.getElementById("slider-1-upload");
@@ -45,6 +49,7 @@ let id = '';
 let title = '';
 let date = '';
 let text = '';
+let videoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
@@ -113,60 +118,80 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
-const articleInDB = ref_database(database, `saleProjects/${id}/`);
+const articleInDB = ref_database(database, `projects/${id}/`);
 
-onInit(articleInDB, function (snapshot) {
+onAuthStateChanged(auth, (user) => {
+    if (user) {
 
-    if (snapshot.exists()) {
+        onInit(articleInDB, function (snapshot) {
 
-        let snapshotValue = Object.entries(snapshot.val());
+            if (snapshot.exists()) {
 
-        snapshotValue.forEach((value) => {
-            if (value[0] == id) {
+                let snapshotValue = Object.entries(snapshot.val());
 
-                const item = blog.castSnapshotToClass(value[1]);
+                snapshotValue.forEach((value) => {
+                    if (value[0] == id) {
 
-                slider1ImageUrl = item.slider1ImageUrl ?? '';
-                slider2ImageUrl = item.slider2ImageUrl ?? '';
-                slider3ImageUrl = item.slider3ImageUrl ?? '';
-                slider4ImageUrl = item.slider4ImageUrl ?? '';
-                title = item.title ?? '';
-                text = item.text ?? '';
-                date = item.date ?? '';
+                        const item = blog.castSnapshotToClass(value[1]);
 
-                titleTextEl.value = title;
-                articleTextEl.value = text;
+                        slider1ImageUrl = item.slider1ImageUrl ?? '';
+                        slider2ImageUrl = item.slider2ImageUrl ?? '';
+                        slider3ImageUrl = item.slider3ImageUrl ?? '';
+                        slider4ImageUrl = item.slider4ImageUrl ?? '';
+                        title = item.title ?? '';
+                        text = item.text ?? '';
+                        date = item.date ?? helpers.getTodayDateString();
+                        videoUrl = item.videoUrl ?? '';
 
-                if (slider1ImageUrl != '') {
-                    slider1ImageEl.src = slider1ImageUrl;
-                } else {
-                    slider1ImageDivEl.style.display = "none";
-                }
+                        titleTextEl.value = title;
+                        articleTextEl.value = text;
+                        videoUrlEl.value = videoUrl;
 
-                if (slider2ImageUrl != '') {
-                    slider2ImageEl.src = slider2ImageUrl;
-                } else {
-                    slider2ImageDivEl.style.display = "none";
-                }
+                        if (item.type = 'next-project') {
+                            console.log('1')
+                            selectElement.value = 'opcion2'
+                        } else {
+                            selectElement.value = 'opcion1'
+                        }
 
-                if (slider3ImageUrl != '') {
-                    slider3ImageEl.src = slider3ImageUrl;
-                } else {
-                    slider3ImageDivEl.style.display = "none";
-                }
+                        if (slider1ImageUrl != '') {
+                            slider1ImageEl.src = slider1ImageUrl;
+                        } else {
+                            slider1ImageDivEl.style.display = "none";
+                        }
 
-                if (slider4ImageUrl != '') {
-                    slider4ImageEl.src = slider4ImageUrl;
-                } else {
-                    slider4ImageDivEl.style.display = "none";
-                }
+                        if (slider2ImageUrl != '') {
+                            slider2ImageEl.src = slider2ImageUrl;
+                        } else {
+                            slider2ImageDivEl.style.display = "none";
+                        }
+
+                        if (slider3ImageUrl != '') {
+                            slider3ImageEl.src = slider3ImageUrl;
+                        } else {
+                            slider3ImageDivEl.style.display = "none";
+                        }
+
+                        if (slider4ImageUrl != '') {
+                            slider4ImageEl.src = slider4ImageUrl;
+                        } else {
+                            slider4ImageDivEl.style.display = "none";
+                        }
+
+                    }
+                });
 
             }
-        });
+            stopLoader();
+        })
 
+    } else {
+        // No user is signed in
+        window.location.href = 'index.html';
     }
-    stopLoader();
-})
+});
+
+
 
 async function setItemToDatabase() {
 
@@ -189,21 +214,31 @@ async function setItemToDatabase() {
 
     title = titleTextEl.value;
     text = articleTextEl.value;
+    videoUrl = videoUrlEl.value;
+    let typeElement = selectElement.value;
+    let type = '';
 
-    let date = helpers.getTodayDateString();
+    if (typeElement === 'opcion1') {
+        type = 'project';
+    } else if (typeElement === 'opcion2') {
+        type = 'next-project';
+
+    }
 
     let article = {
         "id": id,
         "title": title,
         "date": date,
         "text": text,
+        "type": type,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,
         "slider4ImageUrl": slider4ImageUrl,
+        "videoUrl": videoUrl,
     };
 
-    const blogListInDB = ref_database(database, 'saleProjects/' + id);
+    const blogListInDB = ref_database(database, 'projects/' + id);
 
     try {
 
@@ -271,7 +306,7 @@ async function slider4UploadFile(id) {
 
 async function uploadLogo(file, id, index) {
     try {
-        const storageRef = ref_storage(storage, `saleProjects/${id}/` + index);
+        const storageRef = ref_storage(storage, `projects/${id}/` + index);
 
         const snapshot = await uploadBytes(storageRef, file);
         const url = await getDownloadURL(storageRef);
@@ -312,5 +347,28 @@ function confirmarAccion() {
 }
 
 function funcionCallback() {
-    reloadPage();
+    window.location.href = 'home.html';
+}
+
+
+// ------------------------------------
+//      Logout
+// ------------------------------------
+
+const logoutEl = document.getElementById("logout-button");
+
+logoutEl.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    logout();
+
+});
+
+function logout() {
+    window.location.href = 'index.html';
+    signOut(auth)
+        .then(() => { })
+        .catch((error) => {
+            console.error('Error signing out:', error);
+        });
 }

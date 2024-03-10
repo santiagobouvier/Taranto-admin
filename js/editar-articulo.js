@@ -19,6 +19,7 @@ const auth = getAuth();
 
 const titleTextEl = document.getElementById("titleText");
 const articleTextEl = document.getElementById("articleText");
+const videoUrlEl = document.getElementById("videoUrl");
 const articleSaveChangesEl = document.getElementById("article-save-changes");
 
 const slider1UploadFileEl = document.getElementById("slider-1-upload");
@@ -47,6 +48,7 @@ let id = '';
 let title = '';
 let date = '';
 let text = '';
+let videoUrl = ''
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
@@ -138,10 +140,12 @@ onAuthStateChanged(auth, (user) => {
                         slider4ImageUrl = item.slider4ImageUrl ?? '';
                         title = item.title ?? '';
                         text = item.text ?? '';
-                        date = item.date ?? '';
+                        date = item.date ?? helpers.getTodayDateString();
+                        videoUrl = item.videoUrl ?? '';
 
                         titleTextEl.value = title;
                         articleTextEl.value = text;
+                        videoUrlEl.value = videoUrl;
 
                         if (slider1ImageUrl != '') {
                             slider1ImageEl.src = slider1ImageUrl;
@@ -202,14 +206,14 @@ async function setItemToDatabase() {
 
     title = titleTextEl.value;
     text = articleTextEl.value;
-
-    let date = helpers.getTodayDateString();
+    videoUrl = videoUrlEl.value;
 
     let article = {
         "id": id,
         "title": title,
         "date": date,
         "text": text,
+        "videoUrl": videoUrl,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,

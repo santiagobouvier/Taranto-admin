@@ -34,6 +34,7 @@
 
     <meta name="description" content="" />
 
+   
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,6 +64,7 @@
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="../assets/js/config.js"></script>
     <link rel="stylesheet" type="text/css" href="/assets/css/loader.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/pop-up.css">
   </head>
 
   <body>
@@ -71,11 +73,9 @@
       <div class="loader"   id="loader"></div>
     </div>
 
-
     <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar"  id="body-content" style="display: none;">
+    <div class="layout-wrapper layout-content-navbar" id="body-content" style="display: none;">
       <div class="layout-container">
- 
      <!-- Menu -->
      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
               <div class="app-brand demo">
@@ -171,12 +171,12 @@
                               </a>
                               <ul class="menu-sub">
                                   <li class="menu-item">
-                                      <a href="crear-proximo-proyecto.html" class="menu-link">
+                                      <a href="crear-proyecto.html" class="menu-link">
                                           <div data-i18n="Account">CREAR PROYECTO</div>
                                       </a>
                                   </li>
                                   <li class="menu-item">
-                                      <a href="listado-proximos-proyectos.html" class="menu-link">
+                                      <a href="listado-proyectos.html?type=next-project" class="menu-link">
                                           <div data-i18n="Notifications">LISTADO DE PROYECTOS</div>
                                       </a>
                                   </li>
@@ -191,12 +191,12 @@
                               </a>
                               <ul class="menu-sub">
                                   <li class="menu-item">
-                                      <a href="crear-proyecto-en-venta.html" class="menu-link">
+                                      <a href="crear-proyecto.html" class="menu-link">
                                           <div data-i18n="Account">CREAR PROYECTO</div>
                                       </a>
                                   </li>
                                   <li class="menu-item">
-                                      <a href="listado-proyectos-en-venta.html" class="menu-link">
+                                      <a href="listado-proyectos.html?type=project" class="menu-link">
                                           <div data-i18n="Notifications">LISTADO DE PROYECTOS</div>
                                       </a>
                                   </li>
@@ -204,25 +204,7 @@
                           </li>
           
           
-                          <li class="menu-item">
-          
-                              <a href="javascript:void(0);" class="menu-link menu-toggle">
-                                  
-                                  <div data-i18n="Account Settings">PROYECTOS ENTREGADOS</div>
-                              </a>
-                              <ul class="menu-sub">
-                                  <li class="menu-item">
-                                      <a href="crear-proyecto-entregado.html" class="menu-link">
-                                          <div data-i18n="Account">CREAR PROYECTO</div>
-                                      </a>
-                                  </li>
-                                  <li class="menu-item">
-                                      <a href="listado-proyectos-entregados.html" class="menu-link">
-                                          <div data-i18n="Notifications">LISTADO DE PROYECTOS</div>
-                                      </a>
-                                  </li>
-                              </ul>
-                          </li>
+                          
                       </ul>
                   </li>
           
@@ -298,75 +280,216 @@
             </nav>
   
             <!-- / Navbar -->
+           
+            <!-- <div class="loader-container">
+               -->
+
+               
+
+
 
           <!-- Content wrapper -->
-          <div class="content-wrapper">
-            <!-- Content -->
+          
+          <div class="container-xxl flex-grow-1 container-p-y"  id="body-content">
+              <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Proyectos /  </span> Crear Proyecto</h4>
 
-            <div class="container-xxl flex-grow-1 container-p-y">
-              <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Proyectos / Próximos Proyectos / </span> Listado Proyectos</h4>
-
-
-              <!-- Basic Bootstrap Table -->
-              <div class="card">
-                <h5 class="card-header">Listado Proyectos</h5>
-                <div class="table-responsive text-nowrap">
-                  <table class="table" id="project-table">
-                    <thead>
-                      <tr>
-                        <th>Título</th>
-                        <th>Imagen</th>
-                        <th>Acción</th>
-                      </tr>
-                    </thead>
-                    
-                    <!-- <tbody class="table-border-bottom-0">
-                      <tr>
-                        <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>Nombre Artículo</strong></td>
-                        <td><img src="../assets/img/avatars/1.png" alt=""></td>
-                        <td>
-                          <div class="dropdown">
-                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                              <i class="bx bx-dots-vertical-rounded"></i>
-                            </button>
-                            <div class="dropdown-menu">
-                              <a class="dropdown-item" href="javascript:void(0);"
-                                ><i class="bx bx-edit-alt me-1"></i> Editar</a
-                              >
-                              <a class="dropdown-item" href="javascript:void(0);"
-                                ><i class="bx bx-trash me-1"></i> Borrar</a
-                              >
-                            </div>
-                          </div>
-                        </td>
-                      </tr>
+              <div class="row">
+                <div class="col-md-12">
+                  <ul class="nav nav-pills flex-column flex-md-row mb-3">
                   
-                    </tbody> -->
-
-                    
-                  </table>
+        
+                  </ul>
+                
                 </div>
               </div>
-              <!--/ Basic Bootstrap Table -->
 
+              <div class="row">
+                
+                <div class="col-12">
+                  
+                  <div class="card">
+                   
+          
+                    <div class="mb-4">
+
+                      <div class="card-body">
+                        <label for="formFile" class="form-label">Título Proyecto</label>
+                        <div class="form-floating">
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="titleText"
+                            placeholder=""
+                          />
+                          
+                        </div>
+                      </div>
+
+                    <div class="card-body demo-vertical-spacing demo-only-element">
+                        <label for="formFile" class="form-label">Texto Proyecto</label>
+                        <textarea class="form-control" id="projectText" rows="8"></textarea>
+                      </div>
+
+                    
+                      
+                      <div class="card-body demo-vertical-spacing demo-only-element">
+                        <label for="formFile" class="form-label">Tipo de proyecto</label>
+                        <select id="opciones">
+                          <option value="opcion1">Proyecto en venta</option>
+                          <option value="opcion2">Próximo proyecto</option>
+                        </select>
+                      </div>
+
+
+                     
+                      
+                    </div>
+                  </div>
+                <br>
+                  
+                </div>
+
+                <h5 class="card-header">Imágenes del Proyecto</h5>
+              
+                <div class="col-12">
+                  
+                  <div class="card">
+                    <h5 class="card-header">SLIDE 1</h5>
+                    <div class="card-body demo-vertical-spacing demo-only-element">
+                      
+                        <label for="formFile" class="form-label">Subir Imagen</label>
+                        <div class="input-group">
+                        <input type="file" class="form-control" id="slider-1-upload" />
+                        </div>
+                    </div>
+
+             
+                  </div>
+                  <br><br>
+                </div>
+
+                 
+
+                  <div class="col-12">
+                  
+                    <div class="card">
+                      <h5 class="card-header">SLIDE 2</h5>
+                      <div class="card-body demo-vertical-spacing demo-only-element">
+                        
+                          <label for="formFile" class="form-label">Subir Imagen</label>
+                          <div class="input-group">
+                          <input type="file" class="form-control" id="slider-2-upload" />
+                          </div>
+                      </div>
+  
+               
+                    </div>
+                    <br><br>
+                  </div>
+  
+                    
+                  
+  
+
+                    <div class="col-12">
+                      <div class="card">
+                        <h5 class="card-header">SLIDE 3</h5>
+                        <div class="card-body demo-vertical-spacing demo-only-element">
+
+                         
+                      
+                          <label for="formFile" class="form-label">Subir Imagen</label>
+                          <div class="input-group">
+                            <input type="file" class="form-control" id="slider-3-upload" />
+                            
+                          </div>
+                        </div>
     
+                       
+                      </div>
+                      <br><br>
+                    </div>
+
+                   
+
+                    <div class="col-12">
+                      <div class="card">
+                        <h5 class="card-header">SLIDE 4</h5>
+                        <div class="card-body demo-vertical-spacing demo-only-element">
+                         <label for="formFile" class="form-label">Subir Imagen</label>
+                          <div class="input-group">
+                            <input type="file" class="form-control" id="slider-4-upload" />
+                            
+                          </div>
+                        </div>
+    
+              
+                      </div>
+
+                      <br><br>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="card">
+                        <h5 class="card-header">VIDEO</h5>
+                        <div class="card-body demo-vertical-spacing demo-only-element">
+                      
+                          <label for="formFile" class="form-label">Youtube Video Id</label>
+                          <input
+                          type="text"
+                          class="form-control"
+                          id="videoUrl"
+                          placeholder=""
+                        />
+                        </div>
+
+                       
+                      </div>
+                      <br><br>
+                    </div>
+                    
+
+                  </div>
+                    
+                  </div>
+
+                  
+
+
+                  <div class="col-12">
+                   
+                  <br><br>
+
+                  
+                    <div class="card">
+                      <a
+                      href="#" 
+                      class="btn btn-danger btn-buy-now"
+                      id="project-save-changes"
+                      >Guardar Cambios</a>
+                    </div>
+                    <br><br>
+                  </div> </div>
             </div>
             <!-- / Content -->
- <!-- Footer -->
- <footer class="content-footer footer bg-footer-theme">
-  <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
-    <div class="mb-2 mb-md-0">
-      ©
-      <script>
-        document.write(new Date().getFullYear());
-      </script>
-      Administrador
-      <a href="https://themeselection.com" target="_blank" class="footer-link fw-bolder">Taranto</a>
-    </div>
-   
-  </div>
-</footer>
-<!-- / Footer -->
+
+          
+
+      <!-- Footer -->
+      <footer class="content-footer footer bg-footer-theme">
+        <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+          <div class="mb-2 mb-md-0">
+            ©
+            <script>
+              document.write(new Date().getFullYear());
+            </script>
+            Administrador
+            <a href="https://themeselection.com" target="_blank" class="footer-link fw-bolder">Taranto</a>
+          </div>
+         
+        </div>
+      </footer>
+      <!-- / Footer -->
 
             <div class="content-backdrop fade"></div>
           </div>
@@ -374,11 +497,18 @@
         </div>
         <!-- / Layout page -->
       </div>
-    </div>
+      </div>
 
       <!-- Overlay -->
       <div class="layout-overlay layout-menu-toggle"></div>
     </div>
+
+
+
+
+
+
+
     <!-- / Layout wrapper -->
 
    
@@ -389,6 +519,17 @@
         class="btn btn-danger btn-buy-now"
         >Ir al Sitio Web</a>
     </div>
+
+      <!-- POP UP CONFIRMACION -->
+      <div id="popup" class="popup">
+        <div class="popup-content">
+          <img src="../assets/img/icons/unicons/ok.png">
+        <br><br>
+          <p>Los cambios fueron guardados correctamente</p>
+          <button id="confirm-pop-up">Ok</button>
+        </div>
+      </div>
+    <!-- FIN POP UP -->
 
 
     <!-- Core JS -->
@@ -405,9 +546,10 @@
 
     <!-- Main JS -->
     <script src="../assets/js/main.js"></script>
-    <script src="./js/listado-proximos-proyectos.js" type="module"></script>
+    <script src="./js/crear-proyecto.js" type="module"></script>
 
     <!-- Page JS -->
+    <script src="../assets/js/pages-account-settings-account.js"></script>
 
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>

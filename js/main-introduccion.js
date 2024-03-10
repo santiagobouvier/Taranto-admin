@@ -70,6 +70,10 @@ let slider1Title = '';
 let slider2Title = '';
 let slider3Title = '';
 let slider4Title = '';
+let slider1ID = '';
+let slider2ID = '';
+let slider3ID = '';
+let slider4ID = '';
 let introductionSubtitle = '';
 let introductionText = '';
 let brand1ImageUrl = '';
@@ -235,6 +239,10 @@ onAuthStateChanged(auth, (user) => {
                 brand4ImageUrl = item['brand4ImageUrl'] ?? '';
                 brand5ImageUrl = item['brand5Im`ageUrl'] ?? '';
                 brand6ImageUrl = item['brand6ImageUrl'] ?? '';
+                slider1ID = item['slider1ID'] ?? '';
+                slider2ID = item['slider2ID'] ?? '';
+                slider3ID = item['slider3ID'] ?? '';
+                slider4ID = item['slider4ID'] ?? '';
                 seccionText = item['seccionText'] ?? '';
                 seccionImage = item['seccionImage'] ?? '';
 
@@ -333,6 +341,10 @@ async function setItemToDatabase(index, url) {
         "brand4ImageUrl": brand4ImageUrl,
         "brand5ImageUrl": brand5ImageUrl,
         "brand6ImageUrl": brand6ImageUrl,
+        "slider1ID": slider1ID,
+        "slider2ID": slider2ID,
+        "slider3ID": slider3ID,
+        "slider4ID": slider4ID,
         "seccionText": seccionText,
         "seccionImage": seccionImage,
     }
@@ -368,6 +380,10 @@ async function uploadIntroduction() {
         "brand4ImageUrl": brand4ImageUrl,
         "brand5ImageUrl": brand5ImageUrl,
         "brand6ImageUrl": brand6ImageUrl,
+        "slider1ID": slider1ID,
+        "slider2ID": slider2ID,
+        "slider3ID": slider3ID,
+        "slider4ID": slider4ID,
         "seccionText": seccionText,
         "seccionImage": seccionImage,
     }

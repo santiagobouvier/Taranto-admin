@@ -2,12 +2,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebas
 import { getDatabase, set, ref as ref_database, onValue as onInit } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
 import { getStorage, ref as ref_storage, getDownloadURL, uploadBytes } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
-import { FirebaseConstants, StringConstants, Helpers, BlogModel } from './firebase.js';
+import { FirebaseConstants, StringConstants, Helpers } from './firebase.js';
 
 const firebaseConstants = new FirebaseConstants();
 const strings = new StringConstants();
 const helpers = new Helpers();
-const blog = new BlogModel();
 const app = initializeApp(firebaseConstants.getAppSettings());
 const database = getDatabase(app);
 const storage = getStorage(app);
@@ -18,45 +17,35 @@ const auth = getAuth();
 // ------------------------------------
 
 const titleTextEl = document.getElementById("titleText");
-const articleTextEl = document.getElementById("articleText");
-const articleSaveChangesEl = document.getElementById("article-save-changes");
+const projectTextEl = document.getElementById("projectText");
+const videoUrlEl = document.getElementById("videoUrl");
+const projectSaveChangesEl = document.getElementById("project-save-changes");
 
 const slider1UploadFileEl = document.getElementById("slider-1-upload");
 const slider2UploadFileEl = document.getElementById("slider-2-upload");
 const slider3UploadFileEl = document.getElementById("slider-3-upload");
 const slider4UploadFileEl = document.getElementById("slider-4-upload");
 
-const slider1ImageDivEl = document.getElementById("slider-1-div-image");
-const slider1ImageEl = document.getElementById("slider-1-image");
-
-const slider2ImageDivEl = document.getElementById("slider-2-div-image");
-const slider2ImageEl = document.getElementById("slider-2-image");
-
-const slider3ImageDivEl = document.getElementById("slider-3-div-image");
-const slider3ImageEl = document.getElementById("slider-3-image");
-
-const slider4ImageDivEl = document.getElementById("slider-4-div-image");
-const slider4ImageEl = document.getElementById("slider-4-image");
-
-
 // ------------------------------------
 //       Global variables
 // ------------------------------------
 
-let id = '';
+let id = helpers.randomId();
 let title = '';
 let date = '';
 let text = '';
+let videoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
 let slider4ImageUrl = '';
+let type = 'project';
 
 // ------------------------------------
 //       Actions
 // ------------------------------------
 
-articleSaveChangesEl.addEventListener('click', async (event) => {
+projectSaveChangesEl.addEventListener('click', async (event) => {
     event.preventDefault();
 
     await handleClick();
@@ -65,7 +54,7 @@ articleSaveChangesEl.addEventListener('click', async (event) => {
 async function handleClick() {
 
     title = titleTextEl.value;
-    text = articleTextEl.value;
+    text = projectTextEl.value;
 
     if (title == '' || text == '') {
         alert(strings.noTextSelected);
@@ -75,19 +64,26 @@ async function handleClick() {
     startLoader();
     await setItemToDatabase();
     stopLoader();
+    mostrarPopUp();
 }
+
+const selectElement = document.getElementById('opciones');
+selectElement.addEventListener('change', function () {
+    const selectedOption = selectElement.value;
+    if (selectedOption === 'opcion1') {
+        type = 'project';
+    } else if (selectedOption === 'opcion2') {
+        type = 'next-project';
+
+    }
+});
 
 // ------------------------------------
 //      Loader
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    let articleId = helpers.getUrlId();
-
-    if (articleId != null) {
-        id = articleId;
-    }
+    stopLoader();
 });
 
 function startLoader() {
@@ -115,73 +111,16 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
-const articleInDB = ref_database(database, `nextProject/${id}/`);
-
 onAuthStateChanged(auth, (user) => {
     if (user) {
-
-        onInit(articleInDB, function (snapshot) {
-
-            if (snapshot.exists()) {
-
-                let snapshotValue = Object.entries(snapshot.val());
-
-                snapshotValue.forEach((value) => {
-                    if (value[0] == id) {
-
-                        const item = blog.castSnapshotToClass(value[1]);
-
-                        slider1ImageUrl = item.slider1ImageUrl ?? '';
-                        slider2ImageUrl = item.slider2ImageUrl ?? '';
-                        slider3ImageUrl = item.slider3ImageUrl ?? '';
-                        slider4ImageUrl = item.slider4ImageUrl ?? '';
-                        title = item.title ?? '';
-                        text = item.text ?? '';
-                        date = item.date ?? '';
-
-                        titleTextEl.value = title;
-                        articleTextEl.value = text;
-
-                        if (slider1ImageUrl != '') {
-                            slider1ImageEl.src = slider1ImageUrl;
-                        } else {
-                            slider1ImageDivEl.style.display = "none";
-                        }
-
-                        if (slider2ImageUrl != '') {
-                            slider2ImageEl.src = slider2ImageUrl;
-                        } else {
-                            slider2ImageDivEl.style.display = "none";
-                        }
-
-                        if (slider3ImageUrl != '') {
-                            slider3ImageEl.src = slider3ImageUrl;
-                        } else {
-                            slider3ImageDivEl.style.display = "none";
-                        }
-
-                        if (slider4ImageUrl != '') {
-                            slider4ImageEl.src = slider4ImageUrl;
-                        } else {
-                            slider4ImageDivEl.style.display = "none";
-                        }
-
-                    }
-                });
-
-            }
-            stopLoader();
-        })
-
     } else {
         // No user is signed in
         window.location.href = 'index.html';
     }
 });
 
-
-
 async function setItemToDatabase() {
+
 
     if (slider1UploadFileEl.files.length != 0) {
         slider1ImageUrl = await slider1UploadFile(id);
@@ -201,27 +140,30 @@ async function setItemToDatabase() {
 
 
     title = titleTextEl.value;
-    text = articleTextEl.value;
+    text = projectTextEl.value;
+    videoUrl = videoUrlEl.value;
 
     let date = helpers.getTodayDateString();
 
-    let article = {
+    let project = {
         "id": id,
         "title": title,
         "date": date,
         "text": text,
+        "type": type,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,
         "slider4ImageUrl": slider4ImageUrl,
+        "videoUrl": videoUrl,
     };
 
-    const blogListInDB = ref_database(database, 'nextProject/' + id);
+    const blogListInDB = ref_database(database, 'projects/' + id);
 
     try {
 
         startLoader();
-        await set(blogListInDB, article);
+        await set(blogListInDB, project);
         startLoader();
         mostrarPopUp();
 
@@ -280,11 +222,9 @@ async function slider4UploadFile(id) {
     return resultUrl;
 }
 
-
-
 async function uploadLogo(file, id, index) {
     try {
-        const storageRef = ref_storage(storage, `article/${id}/` + index);
+        const storageRef = ref_storage(storage, `projects/${id}/` + index);
 
         const snapshot = await uploadBytes(storageRef, file);
         const url = await getDownloadURL(storageRef);
@@ -325,7 +265,7 @@ function confirmarAccion() {
 }
 
 function funcionCallback() {
-    window.location.href = 'home.html';
+    reloadPage();
 }
 
 

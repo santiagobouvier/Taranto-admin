@@ -18,6 +18,7 @@ const auth = getAuth();
 
 const titleTextEl = document.getElementById("titleText");
 const articleTextEl = document.getElementById("articleText");
+const videoUrlEl = document.getElementById("videoUrl");
 const articleSaveChangesEl = document.getElementById("article-save-changes");
 
 const slider1UploadFileEl = document.getElementById("slider-1-upload");
@@ -33,6 +34,7 @@ let id = helpers.randomId();
 let title = '';
 let date = '';
 let text = '';
+let videoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
@@ -128,6 +130,7 @@ async function setItemToDatabase() {
 
     title = titleTextEl.value;
     text = articleTextEl.value;
+    videoUrl = videoUrlEl.value;
 
     let date = helpers.getTodayDateString();
 
@@ -140,6 +143,7 @@ async function setItemToDatabase() {
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,
         "slider4ImageUrl": slider4ImageUrl,
+        "videoUrl": videoUrl,
     };
 
     const blogListInDB = ref_database(database, 'blog/' + id);

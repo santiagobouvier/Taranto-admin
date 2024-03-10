@@ -17,7 +17,7 @@ const auth = getAuth();
 //       Database References
 // ------------------------------------
 
-const projectListInDB = ref_database(database, "nextProject");
+const projectListInDB = ref_database(database, "projects");
 
 // ------------------------------------
 //       UI Elements
@@ -31,6 +31,7 @@ const table = document.getElementById('project-table');
 
 
 const projectList = [];
+let type = 'project';
 
 // ------------------------------------
 //       Actions
@@ -42,6 +43,12 @@ const projectList = [];
 // ------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    let proyectsType = helpers.getUrlType();
+
+    if (proyectsType != null) {
+        type = proyectsType;
+    }
 
 });
 
@@ -87,8 +94,6 @@ onAuthStateChanged(auth, (user) => {
 });
 
 
-
-
 async function handleData(snapshot) {
 
     if (snapshot.exists()) {
@@ -96,10 +101,13 @@ async function handleData(snapshot) {
 
         blogArray.forEach((item) => {
             const blogModel = blog.castSnapshotToClass(item[1]);
-            projectList.push(blogModel);
+
+            if (type == blogModel.type) {
+                projectList.push(blogModel);
+            }
+
         })
     };
-
 
     await addItemsToHtml();
 
@@ -117,7 +125,7 @@ async function addItemsToHtml() {
 async function createBlogElement(article) {
 
     let image = article.slider1ImageUrl;
-    let title = article.title;
+    let title = `${article.title} ( ${article.id} )`;
 
     const tbody = document.createElement('tbody');
     tbody.classList.add('table-border-bottom-0'); // Add class 'table-border-bottom-0' to tbody
@@ -203,7 +211,7 @@ async function createBlogElement(article) {
 
 // Event listener function for editing an item
 function handleEdit(id) {
-    const href = `../editar-proximo-proyecto.html?id=${id}`
+    const href = `../editar-proyecto.html?id=${id}`
     window.location.href = href;
 }
 
@@ -217,7 +225,7 @@ async function handleDelete(id) {
 }
 
 async function deleteItem(id) {
-    let locationID = `nextProject/${id}`
+    let locationID = `projects/${id}`
     let exactLocation = ref_database(database, locationID)
 
     startLoader();

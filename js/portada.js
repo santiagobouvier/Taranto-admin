@@ -27,24 +27,28 @@ const slider1ImageDivEl = document.getElementById("slider-1-div-image");
 const slider1ImageEl = document.getElementById("slider-1-image");
 const slider1UploadFileEl = document.getElementById("slider-1-upload");
 const slider1TitleEl = document.getElementById("slider-1-title");
+const slider1IDEl = document.getElementById("slider-1-id");
 const slider1SaveChangesEl = document.getElementById("slider-1-save-changes");
 
 const slider2ImageDivEl = document.getElementById("slider-2-div-image");
 const slider2ImageEl = document.getElementById("slider-2-image");
 const slider2UploadFileEl = document.getElementById("slider-2-upload");
 const slider2TitleEl = document.getElementById("slider-2-title");
+const slider2IDEl = document.getElementById("slider-2-id");
 const slider2SaveChangesEl = document.getElementById("slider-2-save-changes");
 
 const slider3ImageDivEl = document.getElementById("slider-3-div-image");
 const slider3ImageEl = document.getElementById("slider-3-image");
 const slider3UploadFileEl = document.getElementById("slider-3-upload");
 const slider3TitleEl = document.getElementById("slider-3-title");
+const slider3IDEl = document.getElementById("slider-3-id");
 const slider3SaveChangesEl = document.getElementById("slider-3-save-changes");
 
 const slider4ImageDivEl = document.getElementById("slider-4-div-image");
 const slider4ImageEl = document.getElementById("slider-4-image");
 const slider4UploadFileEl = document.getElementById("slider-4-upload");
 const slider4TitleEl = document.getElementById("slider-4-title");
+const slider4IDEl = document.getElementById("slider-4-id");
 const slider4SaveChangesEl = document.getElementById("slider-4-save-changes");
 
 // ------------------------------------
@@ -60,6 +64,10 @@ let slider1Title = '';
 let slider2Title = '';
 let slider3Title = '';
 let slider4Title = '';
+let slider1ID = '';
+let slider2ID = '';
+let slider3ID = '';
+let slider4ID = '';
 let introductionSubtitle = '';
 let introductionText = '';
 let brand1ImageUrl = '';
@@ -78,59 +86,83 @@ let seccionImage = '';
 slider1SaveChangesEl.addEventListener("click", function (event) {
     event.preventDefault();
 
-    if (slider1UploadFileEl.files.length == 0) {
+    if (slider1UploadFileEl.files.length == 0 && slider1ImageUrl == '') {
         alert(strings.noFileSelected);
         return;
     }
 
     const sliderNumber = '1'
-    const file = slider1UploadFileEl.files[0]
 
-    uploadLogo(file, sliderNumber);
+    if (slider1UploadFileEl.files.length == 0) {
+        setItemToDatabase(sliderNumber, slider1ImageUrl);
+    } else {
+
+        const file = slider1UploadFileEl.files[0]
+
+        uploadLogo(file, sliderNumber);
+    }
+
 });
 
 slider2SaveChangesEl.addEventListener("click", function (event) {
     event.preventDefault();
 
-    if (slider2UploadFileEl.files.length == 0) {
+    if (slider2UploadFileEl.files.length == 0 && slider2ImageUrl == '') {
         alert(strings.noFileSelected);
         return;
     }
 
     const sliderNumber = '2'
-    const file = slider2UploadFileEl.files[0]
 
-    uploadLogo(file, sliderNumber);
+    if (slider2UploadFileEl.files.length == 0) {
+        setItemToDatabase(sliderNumber, slider2ImageUrl);
+    } else {
+
+        const file = slider2UploadFileEl.files[0]
+
+        uploadLogo(file, sliderNumber);
+    }
 });
 
 slider3SaveChangesEl.addEventListener("click", function (event) {
     event.preventDefault();
 
-    if (slider3UploadFileEl.files.length == 0) {
+    if (slider3UploadFileEl.files.length == 0 && slider3ImageUrl == '') {
         alert(strings.noFileSelected);
         return;
     }
 
     const sliderNumber = '3'
-    const file = slider3UploadFileEl.files[0]
 
-    uploadLogo(file, sliderNumber);
+    if (slider3UploadFileEl.files.length == 0) {
+        setItemToDatabase(sliderNumber, slider3ImageUrl);
+    } else {
+
+        const file = slider3UploadFileEl.files[0]
+
+        uploadLogo(file, sliderNumber);
+    }
 });
 
 slider4SaveChangesEl.addEventListener("click", function (event) {
     event.preventDefault();
 
-    if (slider4UploadFileEl.files.length == 0) {
+    if (slider4UploadFileEl.files.length == 0 && slider4ImageUrl == '') {
         alert(strings.noFileSelected);
         return;
     }
 
     const sliderNumber = '4'
-    const file = slider4UploadFileEl.files[0]
 
-    uploadLogo(file, sliderNumber);
+    if (slider4UploadFileEl.files.length == 0) {
+        setItemToDatabase(sliderNumber, slider4ImageUrl);
+    } else {
+
+        const file = slider4UploadFileEl.files[0]
+
+        uploadLogo(file, sliderNumber);
+    }
 });
-
 
 
 // ------------------------------------
@@ -184,6 +216,10 @@ onAuthStateChanged(auth, (user) => {
                 slider2Title = item['slider2Title'] ?? '';
                 slider3Title = item['slider3Title'] ?? '';
                 slider4Title = item['slider4Title'] ?? '';
+                slider1ID = item['slider1ID'] ?? '';
+                slider2ID = item['slider2ID'] ?? '';
+                slider3ID = item['slider3ID'] ?? '';
+                slider4ID = item['slider4ID'] ?? '';
                 introductionSubtitle = item['introductionSubtitle'] ?? '';
                 introductionText = item['introductionText'] ?? '';
                 brand1ImageUrl = item['brand1ImageUrl'] ?? '';
@@ -224,6 +260,10 @@ onAuthStateChanged(auth, (user) => {
                 slider2TitleEl.value = slider2Title;
                 slider3TitleEl.value = slider3Title;
                 slider4TitleEl.value = slider4Title;
+                slider1IDEl.value = slider1ID;
+                slider2IDEl.value = slider2ID;
+                slider3IDEl.value = slider3ID;
+                slider4IDEl.value = slider4ID;
 
             }
             stopLoader();
@@ -241,6 +281,10 @@ async function setItemToDatabase(index, url) {
     const slider2Title = slider2TitleEl.value;
     const slider3Title = slider3TitleEl.value;
     const slider4Title = slider4TitleEl.value;
+    const slider1ID = slider1IDEl.value;
+    const slider2ID = slider2IDEl.value;
+    const slider3ID = slider3IDEl.value;
+    const slider4ID = slider4IDEl.value;
 
     switch (index) {
         case '1':
@@ -262,6 +306,7 @@ async function setItemToDatabase(index, url) {
 
     let homeData = {
         "slider1Title": slider1Title,
+
         "slider1ImageUrl": slider1ImageUrl,
         "slider2Title": slider2Title,
         "slider2ImageUrl": slider2ImageUrl,
@@ -278,6 +323,10 @@ async function setItemToDatabase(index, url) {
         "brand4ImageUrl": brand4ImageUrl,
         "brand5ImageUrl": brand5ImageUrl,
         "brand6ImageUrl": brand6ImageUrl,
+        "slider1ID": slider1ID,
+        "slider2ID": slider2ID,
+        "slider3ID": slider3ID,
+        "slider4ID": slider4ID,
         "seccionText": seccionText,
         "seccionImage": seccionImage,
     }
