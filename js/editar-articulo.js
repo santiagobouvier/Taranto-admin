@@ -140,7 +140,7 @@ onAuthStateChanged(auth, (user) => {
                         slider4ImageUrl = item.slider4ImageUrl ?? '';
                         title = item.title ?? '';
                         text = item.text ?? '';
-                        date = item.date ?? '';
+                        date = item.date ?? helpers.getTodayDateString();
                         videoUrl = item.videoUrl ?? '';
 
                         titleTextEl.value = title;
@@ -207,8 +207,6 @@ async function setItemToDatabase() {
     title = titleTextEl.value;
     text = articleTextEl.value;
     videoUrl = videoUrlEl.value;
-
-    let date = helpers.getTodayDateString();
 
     let article = {
         "id": id,
