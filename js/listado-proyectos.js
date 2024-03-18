@@ -146,7 +146,7 @@ async function createBlogElement(article) {
 
     // Create the second cell (td) containing an image
     const td2 = document.createElement('td');
-    const img = document.createElement('img');
+    const img = document.createElement('img'); 
 
 
     img.setAttribute('alt', '');
