@@ -19,6 +19,7 @@ const auth = getAuth();
 
 const titleTextEl = document.getElementById("titleText");
 const articleTextEl = document.getElementById("articleText");
+const projectDescriptionEl = document.getElementById("projectDescription");
 const videoUrlEl = document.getElementById("videoUrl");
 const selectElement = document.getElementById('opciones');
 const articleSaveChangesEl = document.getElementById("article-save-changes");
@@ -49,6 +50,7 @@ let id = '';
 let title = '';
 let date = '';
 let text = '';
+let description = '';
 let videoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
@@ -142,10 +144,12 @@ onAuthStateChanged(auth, (user) => {
                         text = item.text ?? '';
                         date = item.date ?? helpers.getTodayDateString();
                         videoUrl = item.videoUrl ?? '';
+                        description = item.description ?? '';
 
                         titleTextEl.value = title;
                         articleTextEl.value = text;
                         videoUrlEl.value = videoUrl;
+                        projectDescriptionEl.value = description;
 
                         if (item.type = 'next-project') {
                             console.log('1')
@@ -215,6 +219,7 @@ async function setItemToDatabase() {
     title = titleTextEl.value;
     text = articleTextEl.value;
     videoUrl = videoUrlEl.value;
+    description = projectDescriptionEl.value;
     let typeElement = selectElement.value;
     let type = '';
 
@@ -230,6 +235,7 @@ async function setItemToDatabase() {
         "title": title,
         "date": date,
         "text": text,
+        "description": description,
         "type": type,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
