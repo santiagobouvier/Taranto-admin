@@ -34,6 +34,8 @@ let id = helpers.randomId();
 let title = '';
 let date = '';
 let text = '';
+let type = '';
+let description = '';
 let videoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
@@ -136,9 +138,11 @@ async function setItemToDatabase() {
 
     let article = {
         "id": id,
+        "type": type,
         "title": title,
         "date": date,
         "text": text,
+        "description": description,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,

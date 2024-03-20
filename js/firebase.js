@@ -81,17 +81,17 @@ class Helpers {
 }
 
 class BlogModel {
-    constructor(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl, videoUrl) {
+    constructor(id, type, title, date, text, description, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl, videoUrl) {
         this.id = id;
         this.type = type;
         this.title = title;
         this.date = date;
         this.text = text;
+        this.description = description;
         this.slider1ImageUrl = slider1ImageUrl;
         this.slider2ImageUrl = slider2ImageUrl;
         this.slider3ImageUrl = slider3ImageUrl;
         this.slider4ImageUrl = slider4ImageUrl;
-        this.text = text;
         this.videoUrl = videoUrl;
     }
 
@@ -102,13 +102,14 @@ class BlogModel {
         let title = item.title;
         let date = item.date;
         let text = item.text;
+        let description = item.description;
         let slider1ImageUrl = item.slider1ImageUrl;
         let slider2ImageUrl = item.slider2ImageUrl;
         let slider3ImageUrl = item.slider3ImageUrl;
         let slider4ImageUrl = item.slider4ImageUrl;
         let videoUrl = item.videoUrl;
 
-        const instance = new BlogModel(id, type, title, date, text, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl, videoUrl);
+        const instance = new BlogModel(id, type, title, date, text, description, slider1ImageUrl, slider2ImageUrl, slider3ImageUrl, slider4ImageUrl, videoUrl);
 
         return instance;
     }

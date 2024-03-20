@@ -18,6 +18,7 @@ const auth = getAuth();
 
 const titleTextEl = document.getElementById("titleText");
 const projectTextEl = document.getElementById("projectText");
+const projectDescriptionEl = document.getElementById("projectDescription");
 const videoUrlEl = document.getElementById("videoUrl");
 const projectSaveChangesEl = document.getElementById("project-save-changes");
 
@@ -34,12 +35,14 @@ let id = helpers.randomId();
 let title = '';
 let date = '';
 let text = '';
+let type = 'project';
+let description = '';
 let videoUrl = '';
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
 let slider4ImageUrl = '';
-let type = 'project';
+
 
 // ------------------------------------
 //       Actions
@@ -142,15 +145,17 @@ async function setItemToDatabase() {
     title = titleTextEl.value;
     text = projectTextEl.value;
     videoUrl = videoUrlEl.value;
+    description = projectDescriptionEl.value;
 
     let date = helpers.getTodayDateString();
 
     let project = {
         "id": id,
+        "type": type,
         "title": title,
         "date": date,
         "text": text,
-        "type": type,
+        "description": description,
         "slider1ImageUrl": slider1ImageUrl,
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,
