@@ -37,7 +37,7 @@ let date = '';
 let text = '';
 let type = 'project';
 let description = '';
-let videoUrl = '';
+// let videoUrl = ''; 
 let slider1ImageUrl = '';
 let slider2ImageUrl = '';
 let slider3ImageUrl = '';
@@ -47,6 +47,10 @@ let slider4ImageUrl = '';
 // ------------------------------------
 //       Actions
 // ------------------------------------
+
+
+
+
 
 projectSaveChangesEl.addEventListener('click', async (event) => {
     event.preventDefault();
@@ -114,6 +118,8 @@ function reloadPage() {
 //       Firebase Functions
 // ------------------------------------
 
+
+
 onAuthStateChanged(auth, (user) => {
     if (user) {
     } else {
@@ -160,7 +166,7 @@ async function setItemToDatabase() {
         "slider2ImageUrl": slider2ImageUrl,
         "slider3ImageUrl": slider3ImageUrl,
         "slider4ImageUrl": slider4ImageUrl,
-        "videoUrl": videoUrl,
+       "videoUrl": videoUrl,
     };
 
     const blogListInDB = ref_database(database, 'projects/' + id);
