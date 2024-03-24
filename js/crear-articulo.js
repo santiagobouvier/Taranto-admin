@@ -53,17 +53,17 @@ articleSaveChangesEl.addEventListener('click', async (event) => {
 });
 
 async function handleClick() {
-
     title = titleTextEl.value;
     text = articleTextEl.value;
+    let articleDate = document.getElementById("articleDate").value; // Obtener el valor de la fecha del artículo
 
-    if (title == '' || text == '') {
+    if (title == '' || text == '' || articleDate == '') {
         alert(strings.noTextSelected);
         return;
     }
 
     startLoader();
-    await setItemToDatabase();
+    await setItemToDatabase(articleDate); // Pasar la fecha como argumento a la función setItemToDatabase()
     stopLoader();
 }
 
@@ -110,7 +110,8 @@ onAuthStateChanged(auth, (user) => {
     }
 });
 
-async function setItemToDatabase() {
+async function setItemToDatabase(articleDate) {
+
 
 
     if (slider1UploadFileEl.files.length != 0) {
@@ -134,7 +135,10 @@ async function setItemToDatabase() {
     text = articleTextEl.value;
     videoUrl = videoUrlEl.value;
 
-    let date = helpers.getTodayDateString();
+    // let date = helpers.getTodayDateString();
+
+
+    let date = articleDate; // Utilizar la fecha del artículo pasada como argumento
 
     let article = {
         "id": id,
