@@ -151,12 +151,13 @@ onAuthStateChanged(auth, (user) => {
                         videoUrlEl.value = videoUrl;
                         projectDescriptionEl.value = description;
 
-                        if (item.type = 'next-project') {
-                            console.log('1')
-                            selectElement.value = 'opcion2'
+                        if (item.type === 'next-project') { // Usa === para comparación, no =
+                            console.log('1');
+                            selectElement.value = 'opcion2';
                         } else {
-                            selectElement.value = 'opcion1'
+                            selectElement.value = 'opcion1';
                         }
+                        
 
                         if (slider1ImageUrl != '') {
                             slider1ImageEl.src = slider1ImageUrl;

@@ -118,7 +118,11 @@ function reloadPage() {
 
 // ------------------------------------
 //       Firebase Functions
-// ------------------------------------
+// ------------------------------------]\\
+
+
+
+
 
 const articleInDB = ref_database(database, `blog/${id}/`);
 
